@@ -1,0 +1,56 @@
+{
+  "active_patient_id": "",
+  "patients": [],
+  "sms_logs": [],
+  "examination_logs": [],
+  "active_doctor": null,
+  "doctors": [],
+  "issued_prescriptions": [],
+  "epidemiological_alerts": [
+    {
+      "icd10": "J11 — الإنفلونزا الموسمية",
+      "governorate": "القاهرة",
+      "cases_today": 142,
+      "trend": "مرتفع",
+      "alert_level": "تنبيه مبكر"
+    },
+    {
+      "icd10": "I10 — ارتفاع ضغط الدم الأساسي",
+      "governorate": "دمياط",
+      "cases_today": 58,
+      "trend": "مستقر",
+      "alert_level": "طبيعي"
+    },
+    {
+      "icd10": "E11 — السكري من النوع الثاني",
+      "governorate": "الدقهلية",
+      "cases_today": 84,
+      "trend": "مستقر",
+      "alert_level": "طبيعي"
+    }
+  ],
+  "facilities": [
+    {
+      "name": "مستشفى دمياط العام",
+      "type": "مستشفى حكومي",
+      "governorate": "دمياط",
+      "encryption": "E2EE / TLS 1.3",
+      "status": "متصل لحظياً"
+    },
+    {
+      "name": "مستشفى المنصورة الجامعي",
+      "type": "مستشفى حكومي",
+      "governorate": "الدقهلية",
+      "encryption": "E2EE / TLS 1.3",
+      "status": "متصل لحظياً"
+    },
+    {
+      "name": "معمل المختبر — فرع دمياط",
+      "type": "معمل تحاليل خاص",
+      "governorate": "دمياط",
+      "encryption": "E2EE / TLS 1.3",
+      "status": "متصل لحظياً"
+    }
+  ],
+  "developers": []
+}

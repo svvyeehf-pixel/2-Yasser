@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<title>لوحة طلبات الأطباء | المحفظة الصحية الإلكترونية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;color:#eafff5;min-height:100vh;
+background:radial-gradient(900px 600px at 85% -10%,#14532d88,transparent),radial-gradient(700px 500px at 0% 110%,#0f766e66,transparent),linear-gradient(160deg,#04120c,#07271a 55%,#04120c)}
+body::before{content:"";position:fixed;inset:0;background:url('assets/logo.jpg') center/46vmin no-repeat;opacity:.10;filter:blur(1px);pointer-events:none}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:18px 14px 40px}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px}
+h1{margin:0;font-size:clamp(22px,4vw,32px)} .sub{opacity:.75;font-size:14px;margin-top:4px}
+.btn{border:1px solid rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#eafff5;border-radius:12px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;font-family:inherit}.btn:active{transform:translateY(1px) scale(.98)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.4)} .btn:disabled{opacity:.5;cursor:wait}
+.ok{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#86efac55}
+.no{background:linear-gradient(180deg,#ef4444,#b91c1c);border-color:#fca5a555}
+.ai{background:linear-gradient(180deg,#a855f7,#7e22ce);border-color:#d8b4fe55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.stat{padding:16px;text-align:center}.stat b{display:block;font-size:34px}.stat span{opacity:.8}
+.card{padding:18px 20px;margin:14px 0} h2{margin:0 0 6px;font-size:21px}.hint{opacity:.75;font-size:14px;line-height:1.8}
+.tablewrap{overflow-x:auto} table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{padding:12px 10px;text-align:right;vertical-align:middle;border-bottom:1px solid rgba(255,255,255,.12)}
+th{opacity:.75;font-size:13px} .name{font-weight:800} .small{opacity:.75;font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:13px;white-space:nowrap}
+.pending{color:#fde68a}.approved{color:#86efac}.rejected{color:#fca5a5}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font-size:16px;margin:6px 0}
+input::placeholder{color:rgba(255,255,255,.45)}
+.login{max-width:430px;margin:9vh auto;padding:28px}
+.passwrap{position:relative}.passwrap input{padding-left:58px}
+.eye{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07));color:#d1fae5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.eye:hover{background:rgba(34,197,94,.28);transform:translateY(-50%) scale(1.06)}
+.eye:active{transform:translateY(-50%) scale(.95)}
+.eye.on{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;border-color:#86efac}
+.eye svg{width:23px;height:23px;pointer-events:none}
+.passhint{display:none;font-size:13px;color:#fde68a;margin:2px 4px 8px}
+.forgotcard{display:none;margin-top:14px;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(134,239,172,.35);animation:rise .35s cubic-bezier(.22,1,.36,1) both}
+.forgotcard.open{display:block}
+.forgotcard h3{margin:0 0 8px;font-size:18px}
+.steps{margin:10px 0;padding:0;list-style:none;line-height:2}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.steps b{flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;text-align:center;line-height:26px;font-size:14px;margin-top:4px}
+.logrow{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.10)}
+.logrow .who{font-weight:800}
+.namemodal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}.namemodal.open{display:flex}.namecard{width:min(430px,100%);padding:28px;text-align:center}.namecard h2{font-size:26px}
+.emails{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 8px 7px 14px}
+.chip button{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:220px}
+.msg{padding:12px 16px;border-radius:14px;margin:12px 0;display:none;line-height:1.8}
+.msg.err{display:block;background:#7f1d1d88;border:1px solid #fca5a5}.msg.good{display:block;background:#14532d88;border:1px solid #86efac}
+.photos{display:none;gap:10px;flex-wrap:wrap;margin-top:10px}.photos img{width:150px;height:150px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.3)}
+.aiout{white-space:pre-wrap;line-height:1.9;margin-top:10px;display:none;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 16px}
+.side{position:fixed;top:0;right:0;height:100dvh;width:270px;z-index:50;padding:22px 16px;transform:translateX(105%);transition:transform .35s cubic-bezier(.22,1,.36,1);border-radius:0;background:rgba(6,32,22,.82)}
+.side.open{transform:none}.side h2{margin:4px 6px 16px}.side button{display:block;width:100%;text-align:right;margin:8px 0;padding:13px 16px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:49;display:none}.scrim.open{display:block}
+.card,header,.stat{animation:rise .5s cubic-bezier(.22,1,.36,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:640px){table{min-width:0}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15)}td{display:block;border:0;padding:5px 4px}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
+<nav class="side glass" id="side">
+  <h2>قائمة اللوحة</h2>
+  <button class="btn" onclick="filterReq('all')">📋 لوحة الطلبات</button>
+  <button class="btn" onclick="filterReq('approved')">✅ الطلبات المقبولة</button>
+  <button class="btn" onclick="filterReq('rejected')">❌ الطلبات المرفوضة</button>
+  <button class="btn" onclick="filterReq('pending')">⏳ قيد المراجعة</button>
+  <button class="btn" onclick="goDevices()">📱 الأجهزة المسجلة / جلسات اللوحة</button>
+  <button class="btn" onclick="goLoginLog()">🕐 سجل الدخول والخروج</button>
+  <button class="btn" onclick="toggleSide(false)">إغلاق</button>
+</nav>
+<div class="wrap">
+  <div id="login" class="glass login">
+    <h1>لوحة طلبات الأطباء</h1>
+    <p class="hint">المحفظة الصحية الإلكترونية — دخول الإدارة فقط.</p>
+    <div id="lmsg" class="msg"></div>
+    <input id="email" type="email" placeholder="الإيميل" autocomplete="username">
+    <div class="passwrap"><input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="إظهار كلمة السر" title="إظهار كلمة السر" onclick="togglePass()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="passhint" id="capshint">⚠️ زرار Caps Lock شغال — الحروف الكبيرة والصغيرة بتفرق في كلمة السر.</div>
+    <button class="btn ok" id="loginbtn" style="width:100%;padding:14px" onclick="login()">دخول</button>
+    <button class="btn" id="forgottoggle" style="width:100%;padding:12px;margin-top:10px" onclick="toggleForgot()">🔑 نسيت كلمة السر؟</button>
+    <div class="forgotcard" id="forgotcard">
+      <h3>استلام كلمة سر جديدة</h3>
+      <ol class="steps">
+        <li><b>١</b><span>اكتب إيميل اللوحة المسجل تحت.</span></li>
+        <li><b>٢</b><span>دوس «ابعت كلمة سر جديدة» وهيوصلك باسورد جديد على إيميلك.</span></li>
+        <li><b>٣</b><span>انسخ الباسورد من الإيميل والصقه فوق ودوس «دخول» — الباسورد بيشتغل مرة واحدة بس.</span></li>
+      </ol>
+      <input id="forgotemail" type="email" placeholder="إيميل اللوحة" autocomplete="username">
+      <button class="btn ok" id="forgotbtn" style="width:100%;padding:13px" onclick="forgot()">📩 ابعت كلمة سر جديدة</button>
+      <p class="hint" style="margin:8px 2px 0">كل طلب بيولّد باسورد جديد ويلغي اللي قبله، فاستخدم آخر باسورد وصلك بس. لو طلبت من شوية استنى دقيقة قبل ما تطلب تاني.</p>
+    </div>
+    <p class="hint" id="attempts" style="text-align:center;font-weight:800"></p>
+    <p class="hint">أول دخول: افتح «نسيت كلمة السر» واطلب باسورد جديد على إيميلك، انسخه والصقه هنا.</p>
+  </div>
+
+  <div id="panel" style="display:none">
+    <header class="glass">
+      <div><h1>لوحة طلبات الأطباء</h1><div id="greeting" class="sub" style="font-size:17px;opacity:1"></div><div class="sub">المحفظة الصحية الإلكترونية — كل الطلبات من الموقع وأندرويد وآيفون في مكان واحد</div></div>
+      <div class="row"><button class="btn" aria-label="القائمة" onclick="toggleSide(true)">☰</button><button class="btn" onclick="load()">تحديث</button><button class="btn" onclick="logout()">خروج</button></div>
+    </header>
+    <div class="stats">
+      <div class="glass stat"><b id="st-total">–</b><span>طلبات جديدة/الكل</span></div>
+      <div class="glass stat"><b id="st-pending">–</b><span>قيد المراجعة</span></div>
+      <div class="glass stat"><b id="st-approved">–</b><span>تم قبولها</span></div>
+      <div class="glass stat"><b id="st-rejected">–</b><span>مرفوضة</span></div>
+    </div>
+    <div id="msg" class="msg"></div>
+    <section class="glass card">
+      <h2>الطلبات مرتبة بالتاريخ — الأحدث أولًا</h2>
+      <p class="hint">سن الطبيب من 24 إلى 80 سنة، وسن المريض من 6 شهور إلى 150 سنة. تخصص الطبيب كتابة حرة.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>الطبيب</th><th>التخصص</th><th>المصدر</th><th>تاريخ الطلب</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p id="empty" class="hint" style="display:none">لا توجد طلبات بعد.</p>
+    </section>
+    <section class="glass card"><h2>🕐 سجل الدخول والخروج</h2><p class="hint">الاسم، IP، نوع الجهاز/التليفون، وقت الدخول ووقت الخروج — الأحدث أولًا.</p><div id="loginlog" class="hint">—</div></section>
+    <section class="glass card"><h2>سجل التدقيق — مين قرر إيه وإمتى</h2><div id="audit" class="hint">—</div></section>
+    <section class="glass card"><h2>قبولات ورفض الجهاز ده</h2><div id="myaccepted" class="hint">—</div><div id="myrejected" class="hint" style="margin-top:8px">—</div></section>
+    <section class="glass card" style="display:none"><h2>الدكاترة اللي قبلتهم من الجهاز ده</h2><div id="myaccepted" class="hint">—</div></section>
+    <section class="glass card">
+      <h2>إعدادات الاستلام — الطلب يروح للوحة والإيميل معًا</h2>
+      <p class="hint">ضيف أي عدد إيميلات، ونفس الطلب هيوصلهم كلهم في نفس الوقت مع اللوحة. القبول من Gmail شغال كمان.</p>
+      <div id="emails" class="emails"></div>
+      <div id="devices" class="hint" style="margin:10px 0"></div>
+      <div class="row" style="margin-bottom:12px"><input id="maxdev" type="number" min="1" max="20" placeholder="حد الأجهزة المسجلة"><button class="btn" onclick="saveMax()">حفظ حد الأجهزة</button></div>
+      <div class="row"><input id="newemail" type="email" placeholder="إيميل جديد لاستلام الطلبات"><button class="btn ok" onclick="addEmail()">إضافة إيميل</button></div>
+    </section>
+  </div>
+</div>
+<div class="namemodal" id="namemodal" role="dialog" aria-modal="true" aria-labelledby="nametitle">
+  <div class="glass namecard">
+    <h2 id="nametitle">ادخل اسمك أولاً</h2>
+    <p class="hint">اكتب اسمك عشان يظهر في اللوحة وعلى القبولات اللي تعملها من الجهاز ده.</p>
+    <div id="nmsg" class="msg"></div>
+    <input id="panelname" type="text" placeholder="اسمك" autocomplete="name">
+    <button class="btn ok" style="width:100%;padding:14px" onclick="submitName()">دخول اللوحة</button>
+  </div>
+</div>
+<script>
+let token=localStorage.getItem('nhw_panel_token')||'', emails=[];
+let deviceId=localStorage.getItem('nhw_panel_device')||'';
+if(!deviceId){deviceId='dev-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('nhw_panel_device',deviceId)}
+function deviceType(){const ua=navigator.userAgent;if(/iPhone/i.test(ua))return 'آيفون';if(/iPad/i.test(ua))return 'آيباد';if(/Android/i.test(ua))return 'أندرويد';return 'كمبيوتر'}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(action,body){
+  const r=await fetch('/api?action='+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.ok===false){const e=new Error(j.message||'حدث خطأ');e.data=j;throw e}
+  return j;
+}
+function showMsg(el,text,good){el.textContent=text;el.className='msg '+(good?'good':'err');}
+let eyeTimer=null;
+function togglePass(){
+  const p=$('pass'),show=p.type==='password';
+  p.type=show?'text':'password';
+  $('eye').classList.toggle('on',show);
+  $('eye').setAttribute('aria-label',show?'إخفاء كلمة السر':'إظهار كلمة السر');
+  $('eye').title=show?'إخفاء كلمة السر':'إظهار كلمة السر';
+  clearTimeout(eyeTimer);
+  if(show)eyeTimer=setTimeout(()=>{if(p.type==='text')togglePass()},10000); // auto-hide after 10s
+  p.focus();
+}
+function toggleForgot(){
+  const c=$('forgotcard'),open=!c.classList.contains('open');
+  c.classList.toggle('open',open);
+  if(open){$('forgotemail').value=$('email').value.trim();setTimeout(()=>$('forgotemail').focus(),60)}
+}
+function askName(){$('namemodal').classList.add('open');setTimeout(()=>$('panelname').focus(),60)}
+async function submitName(){
+  const nm=$('panelname').value.trim();
+  if(nm.length<2){showMsg($('nmsg'),'اكتب اسمك أولاً.');return}
+  try{const s=await api('panel_set_name',{token,name:nm});localStorage.setItem('nhw_panel_device_name',nm);
+    $('greeting').textContent=s.greeting;$('namemodal').classList.remove('open');load();
+  }catch(e){showMsg($('nmsg'),e.message)}
+}
+let busy=false;
+function showAttempts(n,failed){
+  if(typeof n==='number')localStorage.setItem('nhw_panel_attempts',String(n));
+  const v=localStorage.getItem('nhw_panel_attempts');
+  $('attempts').textContent=v?('🔢 محاولات تسجيل الدخول: '+v+(failed?(' · محاولات غلط ورا بعض: '+failed):'')):'';
+}
+async function login(){
+  if(busy)return; busy=true; $('loginbtn').disabled=true; $('loginbtn').textContent='جاري الدخول…';
+  try{const j=await api('panel_login',{email:$('email').value.trim(),password:$('pass').value,device_id:deviceId,device_type:deviceType(),device_name:localStorage.getItem('nhw_panel_device_name')||deviceType()});
+    showAttempts(j.attempts,0);
+    token=j.token;localStorage.setItem('nhw_panel_token',token);emails=j.emails||[];$('pass').value='';
+    if(j.need_name)askName();
+    if(j.name)$('greeting').textContent='أهلاً بك يا '+j.name+' · جهاز القبول الخاص بيك: '+(j.device?j.device.name+' ('+j.device.type+')':'');
+    $('login').style.display='none';$('panel').style.display='block';renderEmails();
+    if(j.need_name)askName();else load();
+  }catch(e){if(e.data)showAttempts(e.data.attempts,e.data.failed_attempts);showMsg($('lmsg'),e.message)}
+  busy=false; $('loginbtn').disabled=false; $('loginbtn').textContent='دخول';
+}
+async function forgot(){
+  if(busy)return;
+  const email=($('forgotemail').value||$('email').value).trim(); if(!email){showMsg($('lmsg'),'اكتب إيميل اللوحة الأول.');$('forgotemail').focus();return}
+  $('email').value=email; $('forgotemail').value=email; busy=true; $('forgotbtn').disabled=true; $('forgotbtn').textContent='جاري الإرسال…';
+  try{const j=await api('panel_forgot',{email});showMsg($('lmsg'),j.message,true);if(!j.cooldown)$('pass').focus()}catch(e){showMsg($('lmsg'),e.message)}
+  busy=false; $('forgotbtn').disabled=false; $('forgotbtn').textContent='📩 ابعت كلمة سر جديدة';
+}
+async function saveMax(){try{const j=await api('panel_settings',{token,max_devices:$('maxdev').value});showMsg($('msg'),'حد الأجهزة بقى '+j.max_devices,true);load()}catch(e){showMsg($('msg'),e.message)}}
+async function togglePerm(id,key,cur){const perms={};perms[key]=!cur;try{await api('panel_settings',{token,perm_device_id:id,perms:Object.assign({decide:true,ai:true},perms)});load()}catch(e){showMsg($('msg'),e.message)}}
+async function removeDevice(id){if(!confirm('حذف الجهاز ده من اللوحة؟'))return;try{await api('panel_settings',{token,remove_device_id:id});load()}catch(e){showMsg($('msg'),e.message)}}
+async function logout(){try{await api('panel_logout',{token})}catch(e){} token='';localStorage.removeItem('nhw_panel_token');location.reload()}
+const SRC={web:'🌐 الموقع',android:'🤖 أندرويد',iphone:'🍎 آيفون'};
+function statusCls(s){return s==='معتمد'?'approved':s==='مرفوض'?'rejected':'pending'}
+async function load(){
+  try{const j=await api('panel_list',{token});emails=j.emails||emails;renderEmails();
+    showAttempts(j.attempts,0);
+    $('st-total').textContent=j.stats.total;$('st-pending').textContent=j.stats.pending;
+    $('st-approved').textContent=j.stats.approved;$('st-rejected').textContent=j.stats.rejected;
+    if(j.name)$('greeting').textContent='أهلاً بك يا '+j.name+' · جهاز القبول الخاص بيك: '+(j.device?j.device.name+' ('+j.device.type+')':'');
+    $('maxdev').value=j.max_devices||'';
+    $('devices').innerHTML='<b>الأجهزة المسجلة ('+(j.devices||[]).length+'/'+(j.max_devices||'')+'):</b><br>'+(j.devices||[]).map(d=>esc(d.name)+(d.manager?' 👑 جهاز المدير':'')+' · '+esc(d.type)+' · IP: '+esc(d.ip||'—')+' · آخر ظهور: '+esc(d.last_seen||'—')+' · قبل '+d.accepted_count+' دكتور'+(d.current?' · <b>الجهاز الحالي</b>':(j.device&&j.device.manager&&!d.manager?' <button class="btn" onclick="togglePerm(\''+esc(d.id)+'\',\'decide\','+(!(d.perms&&d.perms.decide===false))+')">صلاحية قبول: '+((d.perms&&d.perms.decide===false)?'لا':'نعم')+'</button> <button class="btn" onclick="togglePerm(\''+esc(d.id)+'\',\'ai\','+(!(d.perms&&d.perms.ai===false))+')">فحص ذكاء: '+((d.perms&&d.perms.ai===false)?'لا':'نعم')+'</button> <button class="btn" onclick="removeDevice(\''+esc(d.id)+'\')">حذف</button>':''))).join('<br>');
+    $('myaccepted').innerHTML='<b>قبلت:</b> '+((j.my_accepted||[]).length?j.my_accepted.map(r=>esc(r.name)+' — '+esc(r.specialty)).join('، '):'لسه ما قبلتش دكاترة من الجهاز ده.');
+    $('myrejected').innerHTML='<b>رفضت:</b> '+((j.my_rejected||[]).length?j.my_rejected.map(r=>esc(r.name)+' — '+esc(r.specialty)).join('، '):'لسه ما رفضتش دكاترة من الجهاز ده.');
+    $('loginlog').innerHTML=(j.login_log||[]).length?j.login_log.map(x=>`<div class="logrow"><span class="who">👤 ${esc(x.name||'بدون اسم بعد')}</span><span>📱 ${esc(x.device_type||'جهاز')}${x.device_name&&x.device_name!==x.device_type?' · '+esc(x.device_name):''}</span><span dir="ltr">🌐 IP: ${esc(x.ip||'—')}</span><span>🟢 دخول: ${esc(x.login_at||'—')}</span><span>${x.logout_at?'🔴 خروج: '+esc(x.logout_at):'🟢 لسه داخل'}</span></div>`).join(''):'لا يوجد سجل دخول بعد.';
+    $('audit').innerHTML=(j.audit||[]).length?j.audit.map(a=>(a.decision==='approve'?'✅ قبول':'❌ رفض')+' · '+esc(a.doctor_name)+' · بواسطة '+esc(a.name)+' ('+esc(a.email||'')+') · '+esc(a.device_name)+' ('+esc(a.device_type)+') · '+esc(a.at)+(a.reason?' · السبب: '+esc(a.reason):'')).join('<br>'):'لا توجد قرارات مسجلة بعد.';
+    $('empty').style.display=j.requests.length?'none':'block';
+    REQS=j.requests;renderRows();
+  }catch(e){if(/جلسة/.test(e.message)){token='';localStorage.removeItem('nhw_panel_token');$('panel').style.display='none';$('login').style.display='block'}showMsg($('msg'),e.message)}
+}
+let REQS=[],FILTER='all';
+function toggleSide(o){$('side').classList.toggle('open',o);$('scrim').classList.toggle('open',o)}
+function filterReq(f){FILTER=f;toggleSide(false);renderRows()}
+function goDevices(){toggleSide(false);$('devices').scrollIntoView({behavior:'smooth',block:'center'})}
+function goLoginLog(){toggleSide(false);$('loginlog').scrollIntoView({behavior:'smooth',block:'center'})}
+function rowHtml(r){return `<tr>
+      <td><div class="name">${esc(r.name)}</div><div class="small">قيد: ${esc(r.syndicate_id)} · ${esc(r.phone)} · عمر ${esc(r.age)} · ${esc(r.governorate)}</div>
+      <div class="aiout" id="dt-${esc(r.id)}">الاسم: ${esc(r.name)}\nالتخصص: ${esc(r.specialty)}\nرقم القيد: ${esc(r.syndicate_id)}\nالهاتف: ${esc(r.phone)}\nالعمر: ${esc(r.age)}\nالمحافظة: ${esc(r.governorate)}\nجهة العمل: ${esc(r.facility_name)}\nالمصدر: ${esc(r.source)}\nتاريخ الطلب: ${esc(r.submitted_at)}\nالحالة: ${esc(r.status)}</div><div class="photos" id="ph-${esc(r.id)}"><span class="small">${r.has_photos?'دوس «الصور» عشان تظهر':'لا توجد صور'}</span></div>
+      <div class="aiout" id="ai-${esc(r.id)}"></div></td>
+      <td>${esc(r.specialty)}</td><td><span class="badge">${SRC[r.source]||SRC.web}</span></td>
+      <td class="small">${esc(r.submitted_at)}</td>
+      <td class="${statusCls(r.status)}"><b>${esc(r.status)}</b>${r.rejection_reason?`<div class="small">${esc(r.rejection_reason)}</div>`:''}${r.accepted_by?`<div class="small">تم قبولك من قبل ${esc(r.accepted_by.name)} · ${esc(r.accepted_by.device_name)} (${esc(r.accepted_by.device_type)})</div>`:''}${r.appeal?`<div class="small">استئناف: ${esc(r.appeal.message)}</div>`:''}</td>
+      <td><div class="actions">
+        <button class="btn" onclick="toggleDetails('${esc(r.id)}')">التفاصيل</button>${r.status==='مرفوض'?`<button class="btn no" onclick="showReason('${esc(r.id)}')">السبب</button>`:``}<button class="btn" onclick="togglePhotos('${esc(r.id)}')">الصور</button>
+        <button class="btn ai" onclick="aiCheck('${esc(r.id)}',this)">فحص ذكاء</button>
+        ${r.status!=='معتمد'?`<button class="btn ok" onclick="decide('${esc(r.id)}','approve',this)">قبول</button>`:''}
+        ${r.status!=='مرفوض'?`<button class="btn no" onclick="decide('${esc(r.id)}','reject',this)">رفض</button>`:''}
+      </div></td></tr>`}
+function renderRows(){const list=REQS.filter(r=>FILTER==='all'||(FILTER==='approved'&&r.status==='معتمد')||(FILTER==='rejected'&&r.status==='مرفوض')||(FILTER==='pending'&&/قيد المراجعة/.test(r.status)));$('empty').style.display=list.length?'none':'block';$('rows').innerHTML=list.map(rowHtml).join('')}
+function toggleDetails(id){const el=$('dt-'+id);el.style.display=el.style.display==='block'?'none':'block';const ph=$('ph-'+id);ph.style.display=el.style.display==='block'?'flex':'none';if(el.style.display==='block')loadPhotos(id)}
+function showReason(id){const r=REQS.find(x=>x.id===id);alert('سبب الرفض: '+((r&&r.rejection_reason)||'غير مسجل'))}
+async function loadPhotos(id){
+  const el=$('ph-'+id); if(!el||el.dataset.loaded)return; el.dataset.loaded='1';
+  el.innerHTML='<span class="small">جاري تحميل الصور…</span>';
+  try{const j=await api('panel_photos',{token,doctor_id:id});
+    const imgs=[j.face_photo,j.degree_image,j.license_card_image].filter(Boolean);
+    el.innerHTML=imgs.length?imgs.map(u=>`<img src="${u}" alt="">`).join(''):'<span class="small">لا توجد صور</span>';
+  }catch(e){el.dataset.loaded='';el.innerHTML='<span class="small">'+esc(e.message)+'</span>'}
+}
+function togglePhotos(id){const el=$('ph-'+id);el.style.display=el.style.display==='flex'?'none':'flex';if(el.style.display==='flex')loadPhotos(id)}
+async function decide(id,decision,btn){
+  let reason='';
+  if(decision==='reject'){reason=prompt('اكتب سبب الرفض بنفسك (هيظهر للطبيب في المسودة):')||'';if(reason.trim().length<3){showMsg($('msg'),'سبب الرفض إلزامي.');return}}
+  else if(!confirm('قبول هذا الطبيب؟'))return;
+  btn.disabled=true;
+  try{await api('panel_decide',{token,doctor_id:id,decision,reason});showMsg($('msg'),decision==='approve'?'تم قبول الطبيب.':'تم رفض الطلب.',true);load()}
+  catch(e){btn.disabled=false;showMsg($('msg'),e.message)}
+}
+async function aiCheck(id,btn){
+  btn.disabled=true;btn.textContent='جاري الفحص…';
+  try{const j=await api('panel_ai_check',{token,doctor_id:id});
+    const el=$('ai-'+id);el.style.display='block';
+    el.textContent='🔍 '+(j.verdict_ar||'تم الفحص')+(j.confidence?' (ثقة '+j.confidence+'٪)':'')+((j.reasons||[]).length?'\n'+j.reasons.join('\n'):'')+'\nالنتيجة استرشادية بس — القرار ليك.';
+  }catch(e){showMsg($('msg'),e.message)}
+  btn.disabled=false;btn.textContent='فحص ذكاء';
+}
+function renderEmails(){
+  $('emails').innerHTML=emails.map((e,i)=>`<span class="chip" dir="ltr">${esc(e)}${i>0?`<button title="حذف" onclick="delEmail(${i})">×</button>`:''}</span>`).join('');
+}
+async function saveEmails(list){
+  try{const j=await api('panel_emails',{token,emails:list});emails=j.emails;renderEmails();showMsg($('msg'),'تم حفظ إيميلات الاستلام.',true)}
+  catch(e){showMsg($('msg'),e.message)}
+}
+function addEmail(){const v=$('newemail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){showMsg($('msg'),'اكتب إيميل صحيح.');return}$('newemail').value='';saveEmails(emails.slice(1).concat([v]))}
+function delEmail(i){saveEmails(emails.slice(1).filter((_,x)=>x!==i-1))}
+showAttempts();
+if(token){$('login').style.display='none';$('panel').style.display='block';load()}
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')login();try{$('capshint').style.display=e.getModifierState&&e.getModifierState('CapsLock')?'block':'none'}catch(_){}});
+$('forgotemail').addEventListener('keydown',e=>{if(e.key==='Enter')forgot()});
+$('panelname').addEventListener('keydown',e=>{if(e.key==='Enter')submitName()});
+</script>
+<script src="live-update.js?v=live1"></script></body>
+</html>

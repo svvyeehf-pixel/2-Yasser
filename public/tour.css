@@ -1,0 +1,184 @@
+#tour-btn{position:fixed;bottom:14px;inset-inline-start:14px;z-index:180;display:flex;align-items:center;gap:.45rem;border:0;border-radius:999px;background:var(--green-dark,#2E5A44);color:#fff;padding:.5rem .85rem .5rem .6rem;font:700 .85rem var(--font-main,inherit);box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;transition:transform .15s}
+#tour-btn:active{transform:scale(.95)}
+#tour-btn .tour-q{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--green-dark,#2E5A44);display:grid;place-items:center;font-weight:800}
+#tour-btn.pulse .tour-q{animation:none}
+@keyframes tourPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.tour-on #tour-btn{display:none}
+#tour-ov{position:fixed;inset:0;z-index:100000;display:none}
+#tour-ov.on{display:block}
+#tour-ring{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,16,13,.68);border:2px solid #4ade80;transition:top .3s ease,left .3s ease,width .3s ease,height .3s ease;pointer-events:none}
+#tour-card{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:var(--bg-card,#fff);color:var(--text-primary,#1C2C35);border-radius:18px;padding:1rem 1.1rem;box-shadow:0 14px 40px rgba(0,0,0,.35);direction:rtl;transition:top .3s ease}
+#tour-card.pop{animation:nhwPop .28s cubic-bezier(.2,.8,.2,1) both}
+.tour-who{display:inline-block;background:var(--green-soft,#E5F0EC);color:var(--green-dark,#2E5A44);border-radius:999px;padding:.12rem .65rem;font-size:.75rem;font-weight:800;margin-bottom:.35rem}
+#tour-card h3{font-size:1.05rem;margin:0 0 .25rem;color:var(--navy-slate,#1C2C35)}
+#tour-card p{margin:0;font-size:.92rem;line-height:1.7;color:var(--text-secondary,#4D6268)}
+.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.8rem}
+#tour-count{direction:ltr;unicode-bidi:isolate;font-size:.8rem;color:var(--text-muted,#70858A);font-weight:700}
+.tour-btns{display:flex;gap:.4rem}
+.tour-btns button{border:1px solid var(--green-border,#D5E4DE);background:var(--bg-subtle,#F2F7F5);color:var(--navy-slate,#1C2C35);border-radius:10px;padding:.5rem .8rem;min-height:40px;font:700 .85rem var(--font-main,inherit);cursor:pointer}
+#tour-next{background:var(--green-dark,#2E5A44)!important;color:#fff!important;border-color:transparent!important}
+#tour-voice{padding:.5rem .6rem!important}
+html.no-motion #tour-ring,html.no-motion #tour-card{transition:none}
+
+/* role chooser */
+#tour-choose{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card,#fff);color:var(--ink,#13233a);border-radius:18px;padding:22px;width:min(92vw,380px);box-shadow:0 18px 60px rgba(10,30,20,.35);z-index:2;text-align:center}
+#tour-choose h3{margin:0 0 6px;font-size:1.25rem}
+#tour-choose p{margin:0 0 16px;color:var(--muted,#5a6b7b);line-height:1.7}
+.tour-roles{display:flex;gap:10px;justify-content:center}
+.tour-roles button{flex:1;border:0;border-radius:14px;padding:16px 10px;font-size:1.05rem;font-weight:800;font-family:inherit;cursor:pointer;background:#2e5a45;color:#fff;transition:transform .12s ease}
+.tour-roles button:last-child{background:#13233a}
+.tour-roles button:active{transform:scale(.96)}
+.tour-cancel{margin-top:12px;background:none;border:0;color:var(--muted,#5a6b7b);font-family:inherit;font-size:.95rem;cursor:pointer;text-decoration:underline}
+
+/* doctor presenter inside tour */
+.tour-docwrap{display:flex;align-items:center;gap:12px;text-align:right;margin-bottom:14px}
+.tour-doc{width:92px;height:110px;object-fit:cover;object-position:top;border-radius:18px;flex:0 0 auto;animation:tourFloat 3.2s ease-in-out infinite;box-shadow:0 10px 26px rgba(6,59,66,.22)}
+.tour-doc.talking{animation:tourTalk .55s ease-in-out infinite}
+@keyframes tourFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes tourTalk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.025) rotate(.6deg)}}
+.tour-bubble{position:relative;background:#e9f5f1;color:#063b42;border-radius:16px;padding:12px 14px;line-height:1.75;font-weight:700;font-size:.95rem}
+.tour-bubble:before{content:"";position:absolute;inset-inline-start:-8px;top:38px;border:8px solid transparent;border-inline-end-color:#e9f5f1;border-inline-start:0}
+.tour-presenter{display:flex;gap:12px;align-items:flex-start}
+.tour-presenter .tour-doc{width:78px;height:96px}
+.tour-speech{flex:1;min-width:0;background:#f2f8f6;border-radius:16px;padding:10px 12px;position:relative}
+.tour-speech:before{content:"";position:absolute;inset-inline-start:-8px;top:34px;border:8px solid transparent;border-inline-end-color:#f2f8f6;border-inline-start:0}
+@media(max-width:480px){.tour-doc{width:72px;height:88px}.tour-presenter .tour-doc{width:64px;height:80px}}
+@media(prefers-reduced-motion:reduce){.tour-doc{animation:none}}
+@media(max-width:640px){
+ #tour-card{left:8px;right:8px;max-width:none;padding:.55rem .65rem;border-radius:14px;max-height:36vh}
+ .tour-presenter{gap:8px}
+ .tour-presenter .tour-doc{width:46px;height:58px;border-radius:12px}
+ .tour-speech{padding:6px 9px;border-radius:12px}
+ .tour-who{font-size:.65rem;padding:.05rem .5rem;margin-bottom:.15rem}
+ #tour-card h3{font-size:.9rem;margin:0}
+ #tour-card p{font-size:.78rem;line-height:1.45;max-height:15vh;overflow:auto}
+ .tour-foot{margin-top:.4rem}
+ .tour-btns button{padding:.3rem .55rem;min-height:32px;font-size:.78rem;border-radius:8px}
+ #tour-count{font-size:.72rem}
+ #tour-choose{padding:14px;width:min(94vw,340px)}
+ .tour-doc{width:56px;height:70px}
+ .tour-bubble{font-size:.82rem;padding:8px 10px;line-height:1.5}
+}
+
+/* guest-demo stage (inside-the-site presentation) */
+#tour-ov.demo-mode{background:rgba(8,16,13,.68)}
+#tour-stage{display:none;position:fixed;top:10px;left:10px;right:10px;max-width:560px;margin:0 auto;max-height:56vh;overflow:auto;background:#f4f8f6;color:#1c2c35;border-radius:18px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.35);direction:rtl;z-index:1}
+.demo-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.demo-guest{background:#fff3d6;color:#7a5200;border:1px dashed #d9a400;border-radius:999px;padding:.15rem .6rem;font-size:.72rem;font-weight:800}
+.demo-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.demo-tab{background:#e5f0ec;color:#2e5a44;border-radius:999px;padding:.3rem .6rem;font-size:.75rem;font-weight:700}
+.demo-tab.on{background:#2e5a44;color:#fff}
+.demo-panel{background:#fff;border:1px solid #d5e4de;border-radius:14px;padding:12px}
+.demo-panel h4{margin:0 0 6px;font-size:1rem}
+.demo-panel p{margin:0;font-size:.88rem;line-height:1.7;color:#4d6268}
+.demo-hi{border:2px solid #4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.demo-otp{display:flex;gap:8px;justify-content:center;margin:10px 0;direction:ltr}
+.demo-otp span{width:38px;height:46px;display:grid;place-items:center;background:#f2f7f5;border:2px solid #2e5a44;border-radius:10px;font-weight:800;font-size:1.1rem}
+.demo-otp.sm span{width:auto;height:auto;padding:.4rem .7rem;font-size:.85rem;direction:rtl}
+.demo-code{text-align:center;font-size:1.4rem;font-weight:800;letter-spacing:4px;background:#f2f7f5;border-radius:10px;padding:10px;margin-bottom:8px;direction:ltr}
+.demo-btn{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;background:#2e5a44;color:#fff;padding:.7rem;font:800 .95rem inherit;cursor:pointer}
+@media(max-width:640px){#tour-stage{max-height:52vh;top:8px;left:8px;right:8px;padding:9px}.demo-otp span{width:32px;height:40px}}
+
+.tour-all{margin-top:10px;width:100%;border:1px solid #2e5a45;background:transparent;color:#2e5a45;border-radius:14px;padding:12px;font:800 1rem inherit;cursor:pointer}
+
+#tour-stage{pointer-events:none;user-select:none}.demo-lock{margin-top:8px!important;font-size:.78rem!important;font-weight:800;color:#7a5200!important}
+.demo-list{margin:6px 0 0;padding-inline-start:1.1rem;font-size:.88rem;line-height:1.7;color:#4d6268}
+.demo-list li{margin:2px 0}
+
+/* guest inside real pages: view-only, no permissions */
+#tour-guest-badge{display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:#fff3d6;color:#7a5200;border:1px dashed #d9a400;border-radius:999px;padding:.3rem .8rem;font:800 .78rem var(--font-main,inherit);box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+html.tour-guest body>*:not(#tour-ov){pointer-events:none!important;user-select:none!important}
+html.tour-guest #tour-ov{pointer-events:none}
+html.tour-guest #tour-card,html.tour-guest #tour-choose{pointer-events:auto}
+#tour-ring{z-index:1}#tour-card{z-index:2}
+
+/* contrast fix: tour card keeps dark text on light surface in dark AND light mode */
+#tour-card{background:#ffffff!important;color:#1c2c35!important;border:1px solid #d5e4de}
+#tour-card .tour-speech{background:#f2f8f6!important;color:#1c2c35!important}
+#tour-card h3{color:#13233a!important}
+#tour-card p{color:#33474f!important}
+#tour-card .tour-who{background:#e5f0ec!important;color:#2e5a44!important}
+#tour-card .tour-btns button{background:#f2f7f5!important;color:#1c2c35!important;border:1px solid #c9dcd2!important}
+#tour-card #tour-next{background:#2e5a44!important;color:#ffffff!important}
+#tour-count{color:#5a6b7b!important}
+#tour-choose{background:#ffffff!important;color:#13233a!important}
+#tour-choose p{color:#4d6268!important}
+#tour-choose .tour-bubble{background:#e9f5f1!important;color:#063b42!important}
+#tour-choose .tour-cancel{color:#4d6268!important}
+#tour-choose .tour-all{color:#2e5a45!important;border-color:#2e5a45!important;background:#ffffff!important}
+#tour-play{display:none;width:100%;margin-top:.55rem;border:0;border-radius:12px;background:#e8a33d;color:#231600;font:800 .92rem var(--font-main,inherit);padding:.65rem;cursor:pointer;animation:tourPlayPulse 1.2s ease-in-out infinite}
+@keyframes tourPlayPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+#tour-ov[dir="ltr"] #tour-card,#tour-ov[dir="ltr"] #tour-choose{direction:ltr;text-align:left}
+#tour-ov[dir="ltr"] .tour-docwrap{text-align:left}
+
+/* smooth step-to-step transitions (Abdullah tour) */
+#tour-ring{transition:top .5s cubic-bezier(.22,.8,.24,1),left .5s cubic-bezier(.22,.8,.24,1),width .5s cubic-bezier(.22,.8,.24,1),height .5s cubic-bezier(.22,.8,.24,1)}
+#tour-card{transition:top .45s cubic-bezier(.22,.8,.24,1)}
+#tour-card.pop{animation:nhwPop .38s cubic-bezier(.22,.8,.24,1) both}
+.tour-speech{transition:opacity .25s ease}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tour-ring,#tour-card{transition:none}}
+
+/* --- highlight/voice fix pass (pres12) --- */
+/* ring must track the element exactly while the page smooth-scrolls:
+   a transition on top/left makes it trail behind and ring the wrong place */
+#tour-ring{transition:none!important;z-index:1}
+/* sticky sections menu + control bar overlap the explained card during the tour */
+html.tour-guest #subnav-shell,html.tour-guest .control-bar,html.tour-guest #subnav-reveal-fab{display:none!important}
+/* guest badge sits below the sticky header instead of over the content */
+#tour-guest-badge{top:calc(var(--header-height,70px) + 8px);font-size:.72rem;padding:.22rem .7rem}
+/* smart assistant is not part of the guest tour: hide it completely */
+html.tour-on #local-chat-fab,html.tour-on #local-chat-panel,
+html.tour-guest #local-chat-fab,html.tour-guest #local-chat-panel{display:none!important}
+/* framed guest page (patient/doctor/scan) under the parent tour card:
+   parent document stays alive so the role click unlocks the voice */
+#tour-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99990;background:#0b1512}
+html.tour-frame-on #tour-ov{pointer-events:none}
+html.tour-frame-on #tour-card,html.tour-frame-on #tour-choose{pointer-events:auto}
+/* example content injected into empty guest containers so the ring has a target */
+.tour-demo-fill{border:1.5px dashed #7fb89a;background:rgba(46,90,69,.08);color:inherit;border-radius:12px;padding:.8rem .9rem;font-weight:700;line-height:1.7;margin:.35rem 0}
+
+#tour-guest-badge{transition:opacity .65s ease,transform .65s ease}
+#tour-guest-badge.badge-fade{opacity:0;transform:translateX(-50%) translateY(-8px);pointer-events:none}
+.tour-btns{flex-wrap:wrap;justify-content:flex-end}
+
+/* appfix2: role chooser is a real modal with backdrop, centered, above section */
+#tour-ov.choosing{background:rgba(4,24,22,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#tour-choose{z-index:5;max-height:92dvh;overflow:auto}
+
+/* mintglass1: approved mint-morning glass, background follows site theme */
+#tour-ov.choosing{background:rgba(220,242,232,.45);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+html[data-theme="dark"] #tour-ov.choosing{background:rgba(4,24,20,.62)}
+#tour-choose{background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(205,240,222,.35))!important;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:0 24px 60px rgba(20,80,55,.28),inset 0 1px 0 rgba(255,255,255,.9);color:#0d3b2e!important;overflow:hidden}
+#tour-choose:before{content:"";position:absolute;inset:0;background:url('assets/logo.jpg') center/62% no-repeat;opacity:.10;pointer-events:none}
+#tour-choose>*{position:relative}
+#tour-choose .tour-bubble{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);color:#0d3b2e!important}
+#tour-choose .tour-bubble:before{border-inline-end-color:rgba(255,255,255,.55)}
+#tour-choose .tour-doc{border-radius:50%;border:3px solid rgba(255,255,255,.85);width:84px;height:84px}
+.tour-roles button{background:linear-gradient(160deg,#35b57f,#1d7a52);box-shadow:0 10px 24px rgba(29,122,82,.35),inset 0 1px 0 rgba(255,255,255,.45);border-radius:18px}
+.tour-roles button:last-child{background:linear-gradient(160deg,#2a9d8f,#14665a)}
+#tour-choose .tour-all{background:rgba(255,255,255,.45)!important;border:1px solid rgba(29,122,82,.5)!important;color:#14665a!important;border-radius:18px;backdrop-filter:blur(8px)}
+html[data-theme="dark"] #tour-choose{background:linear-gradient(150deg,rgba(16,52,40,.72),rgba(8,34,28,.58))!important;border-color:rgba(140,230,190,.35);color:#eafff3!important;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(180,255,215,.25)}
+html[data-theme="dark"] #tour-choose .tour-bubble{background:rgba(255,255,255,.10)!important;border-color:rgba(160,240,200,.3);color:#eafff3!important}
+html[data-theme="dark"] #tour-choose .tour-bubble:before{border-inline-end-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] #tour-choose .tour-all{background:rgba(255,255,255,.08)!important;color:#9fe8c3!important;border-color:rgba(140,230,190,.45)!important}
+html[data-theme="dark"] #tour-choose .tour-cancel{color:#bfe9d2!important}
+
+/* doctor alive: different move per step + pointing finger toward highlight */
+.tour-docstage{position:relative;flex:0 0 auto;display:block}
+.tour-point{position:absolute;inset-inline-end:-14px;top:38%;font-size:26px;line-height:1;transform:rotate(var(--point-ang,-40deg));transform-origin:50% 85%;transition:transform .45s cubic-bezier(.22,.8,.24,1);animation:tourPointJab .7s ease-in-out infinite;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));z-index:3;pointer-events:none}
+@keyframes tourPointJab{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.tour-doc.move0{animation:tourWave 1.1s ease-in-out infinite}
+.tour-doc.move1{animation:tourNod 1s ease-in-out infinite}
+.tour-doc.move2{animation:tourLeanR 1.2s ease-in-out infinite}
+.tour-doc.move3{animation:tourLeanL 1.2s ease-in-out infinite}
+.tour-doc.move4{animation:tourBounceSmile .9s ease-in-out infinite}
+.tour-doc.move5{animation:tourSwayPoint 1.15s ease-in-out infinite}
+@keyframes tourWave{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+@keyframes tourNod{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(4px) scale(1.03)}}
+@keyframes tourLeanR{0%,100%{transform:rotate(0) translateX(0)}50%{transform:rotate(5deg) translateX(5px)}}
+@keyframes tourLeanL{0%,100%{transform:rotate(0) translateX(0)}50%{transform:rotate(-5deg) translateX(-5px)}}
+@keyframes tourBounceSmile{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-9px) scale(1.045)}}
+@keyframes tourSwayPoint{0%,100%{transform:rotate(-2deg) translateY(-2px)}50%{transform:rotate(3deg) translateY(-7px) scale(1.02)}}
+@media(max-width:480px){.tour-point{font-size:20px;inset-inline-end:-10px}}
+@media(prefers-reduced-motion:reduce){.tour-point,.tour-doc.move0,.tour-doc.move1,.tour-doc.move2,.tour-doc.move3,.tour-doc.move4,.tour-doc.move5{animation:none}}

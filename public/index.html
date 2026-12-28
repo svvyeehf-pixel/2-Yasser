@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="color-scheme" content="light dark"><script>(function(){try{var c=localStorage.getItem("nhw_theme_choice");var d=c?c==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>المحفظة الصحية القومية المشفرة للمريض</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="admin-ui.css?v=resp3">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="محفظة صحية">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="tour.css?v=mintglass2">
+  <link rel="stylesheet" href="heart-loader.css?v=appfix2">
+  <link rel="stylesheet" href="enhance.css?v=trans1">
+  <script src="server-config.js?v=origlink1"></script>
+  <script src="app.js"></script>
+</head>
+<body class="landing-page lateef-regular">
+
+  <!-- ### [القسم 1]: الهيدر العلوي النظيف مع زر الثلاث شرط (☰) -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" title="تفعيل الوضع الليلي">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-navy btn-sm" onclick="openModal('register-modal', 'pane-patient-login')" data-i18n="btn_login_otp">دخول بـ OTP</button>
+        <button class="btn btn-outline btn-sm" onclick="openModal('doctor-register-modal')" data-i18n="btn_reg_doc">تسجيل طبيب</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ### [القسم 2]: الواجهة الافتتاحية -->
+  <section id="top" class="hero-reference">
+    <span class="deco-circle top-right"></span>
+    <span class="deco-circle bottom-left"></span>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 data-i18n="hero_h1">رعايتكم الصحية المشفرة هي أولويتنا</h1>
+        <p data-i18n="hero_desc">
+          ملفك الطبي الموحد والآمن في مكان واحد؛ وصول سريع لطبيبك، متابعة سهلة لأدويتك، وحماية كاملة لخصوصيتك.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openModal('register-modal', 'pane-patient-register')" data-i18n="hero_cta_patient">إنشاء محفظة صحية كمريض</button>
+          <a id="hero-scan-prominent" class="btn nhw-scan-btn" href="scan.html" title="امسح الروشتة أو الوجه">📷 مسح الطوارئ</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img fetchpriority="high" decoding="async" src="assets/hero-medical.webp" alt="استشارة طبية داخل منظومة المحفظة الصحية القومية">
+      </div>
+    </div>
+  </section>
+
+  <!-- ### [القسم 3]: خدماتنا الأساسية -->
+  <section class="section-band white">
+    <div class="band-inner">
+      <div class="section-heading">
+        <h2 data-i18n="sec_services_title">خدماتنا الأساسية</h2>
+        <p data-i18n="sec_services_sub">تجربة بسيطة وواضحة للمريض والطبيب مع خصوصية مشفرة بالكامل</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="service-card">
+          <div class="service-icon-box dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 9.5C8 18.8 5 15.5 5 11V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.5-3.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="srv1_title">ملف مستقل ومشفر لكل مريض</h3>
+          <p data-i18n="srv1_desc">تظهر لوحة المريض فور تسجيل الدخول بكود OTP، مع حفظ ملف مستقل خاص بكل مريض.</p>
+          <button class="btn btn-primary btn-sm" onclick="openModal('register-modal', 'pane-patient-login')" data-i18n="srv1_btn">دخول المريض بـ OTP</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-box teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h4" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="srv2_title">توثيق المعاينة بـ Dual-OTP</h3>
+          <p data-i18n="srv2_desc">يدخل الطبيب بكوده الثابت + كود المريض المتغير، ويُفحص كل دواء فورياً ضد تداخلات المعدة والضغط والسكر.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3 data-i18n="srv3_title">متابعة السكر وتنبيهات SMS</h3>
+          <p data-i18n="srv3_desc">حاسبة سكر ومساعد محلي يرسلان رسائل SMS للهواتف القديمة والذكية عند ارتفاع السكر أو موعد الأنسولين.</p>
+          <button class="btn btn-soft btn-sm" onclick="toggleLocalChat(true)" data-i18n="srv3_btn">افتح المساعد المحلي</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ### [القسم 4]: الأطباء المعتمدون وخدمة تحقق من طبيبك -->
+  <section id="verify-section" data-tag="HTML-DOCTORS-VERIFY" class="section-band mist">
+    <div class="band-inner">
+      <div class="section-heading">
+        <h2 data-i18n="sec_docs_title">أطباؤنا المعتمدون وخدمة «تحقق من طبيبك»</h2>
+        <p data-i18n="sec_docs_sub">أطباء موثقون رسمياً ولكل طبيب كود تحقق ثابت خاص به</p>
+      </div>
+
+      <div id="landing-doctors-grid" class="grid-3" style="margin-bottom:1.75rem;"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="verify_title">استعلام فوري برقم القيد النقابي أو اسم الطبيب</span>
+          <span class="badge badge-success"><span class="status-dot"></span><span data-i18n="verify_badge">قاعدة بيانات معتمدة</span></span>
+        </div>
+        <form onsubmit="handleVerifyDoctor(event)" style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <input id="verify-doctor-input" class="form-control" style="flex:1;min-width:240px;" data-i18n-placeholder="verify_placeholder" placeholder="مثال: هشام أو منى أو EG-MED-00000...">
+          <button type="submit" class="btn btn-primary" data-i18n="verify_btn">تحقق الآن</button>
+        </form>
+        <div id="verify-doctor-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- شرح تطبيق الموبايل -->
+  <section class="nhw-app-sec" id="nhw-app">
+    <div class="nhw-app-wrap">
+      <div class="nhw-phone-stage" aria-hidden="true"><span class="nhw-beat-heart">♥</span><span class="nhw-beat-ring r1"></span><span class="nhw-beat-ring r2"></span><svg class="nhw-ecg" viewBox="0 0 600 120" preserveAspectRatio="none"><polyline points="0,60 150,60 185,60 205,22 232,98 252,60 400,60 435,60 455,14 485,106 505,60 600,60"/></svg>
+      <div class="nhw-phone">
+        <i class="nhw-phone-btn nhw-phone-btn-action"></i><i class="nhw-phone-btn nhw-phone-btn-volup"></i><i class="nhw-phone-btn nhw-phone-btn-voldown"></i><i class="nhw-phone-btn nhw-phone-btn-power"></i>
+        <div class="nhw-phone-screen">
+          <img class="nhw-phone-wallpaper" src="assets/logo.webp" alt="">
+          <div class="nhw-phone-status" dir="ltr">
+            <span class="nhw-phone-time" style="position:absolute;right:14px;left:auto;top:7px;direction:ltr;color:#000">--:--</span>
+            <span class="nhw-phone-island"><i class="nhw-phone-camera"></i></span>
+            <span class="nhw-phone-status-icons" style="position:absolute;left:12px;right:auto;top:9px;direction:ltr;flex-direction:row">
+              <em>5G</em>
+              <i class="nhw-signal"><b></b><b></b><b></b><b></b></i>
+              <i class="nhw-wifi"><b></b></i>
+              <i class="nhw-battery"><b></b></i>
+            </span>
+          </div>
+          <strong style="font-size:20px;line-height:1.3">المحفظة الصحية الإلكترونية</strong><span>أهلًا بيك 👋</span>
+          <div class="nhw-phone-card">💊 الدواء القادم<small>ميتفورمين 500 — 8 مساءً</small></div>
+          <div class="nhw-phone-card">🩸 قياس السكر<small>آخر قياس: 118</small></div>
+          <div class="nhw-phone-card">🔐 موافقة مزدوجة<small>ملفك لا يُفتح إلا بإذنك</small></div>
+          <div class="nhw-phone-dock"><i>⌂</i><i>♥</i><i>▦</i><i>◉</i></div>
+          <div class="nhw-phone-home"></div>
+        </div>
+      </div></div>
+      <div class="nhw-app-copy">
+        <h2>نفس محفظتك… على موبايلك</h2>
+        <p>تطبيق الأندرويد بيوصلك بملفك الطبي وأدويتك وقياسات السكر وتنبيهاتك في أي وقت، وبنفس حماية الموافقة المزدوجة. دوس واسمع الدكتور بيشرح التطبيق خطوة خطوة.</p>
+        <button class="nhw-doctor-voice" onclick="window.nhwStartTour&&nhwStartTour()"><img src="assets/doctor-tour.webp" alt=""><span class="nhw-dv-text"><strong>اسمع شرح التطبيق بصوت الدكتور</strong><small>شرح خطوة بخطوة جوه المنصة</small></span><span class="nhw-dv-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nhw-dv-play" aria-hidden="true">▶</span></button>
+        <div class="store-btns">
+          <a class="store-badge" href="https://www.mediafire.com/file/iu2jztc47nqs4ak/3-nhw-ios-project.zip/file" target="_blank" rel="noopener" aria-label="App Store"><img src="assets/appstore-badge.svg" alt="Download on the App Store"></a>
+          <a class="store-badge" href="https://www.mediafire.com/file/g3l1fmwkr9c27jq/nhw-health-wallet%25282%2529.apk/file" target="_blank" rel="noopener" aria-label="Google Play"><img src="assets/gplay-badge.png" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+    </div>
+<script>(function(){function f(){var en=(localStorage.getItem('nhw_lang')==='en');var t=document.querySelector('.nhw-dv-text strong'),u=document.querySelector('.nhw-dv-text small');if(t)t.textContent=en?"Hear the app explained in the doctor's voice":'اسمع شرح التطبيق بصوت الدكتور';if(u)u.textContent=en?'A step-by-step tour inside the platform':'شرح خطوة بخطوة جوه المنصة';}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});setInterval(f,1500);})();</script>
+<script>(function(){var el=document.querySelector('.nhw-phone-time');if(!el)return;function tick(){try{var parts=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(new Date());var h='',m='';parts.forEach(function(x){if(x.type==='hour')h=x.value;if(x.type==='minute')m=x.value;});el.textContent=h+':'+m;}catch(e){var d=new Date(),hh=d.getHours()%12||12;el.textContent=hh+':'+String(d.getMinutes()).padStart(2,'0');}}tick();setInterval(tick,10000);})();</script>
+  </section>
+
+  <footer class="site-footer" data-i18n="footer_text">
+    منظومة المحفظة الصحية القومية المشفرة للمريض — National Secure Patient Health Wallet System
+  </footer>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/api.js?v=notrial1"></script>
+  <script defer src="face-local.js"></script>
+  <script defer src="js/shared.js?v=otheropt1"></script>
+  <script defer src="js/drawer.js?v=fontlive1"></script>
+  <script defer src="js/drug_safety.js"></script>
+  <script defer src="js/chatbot.js"></script>
+  <script>
+    // ### [تحريك الخط النشط بسلاسة بين "الرئيسية" و "الأطباء المعتمدون" عند الضغط أو التمرير]
+    function setLandingNavActive(id) {
+      document.getElementById('nav-link-home')?.classList.toggle('active', id === 'nav-link-home');
+      document.getElementById('nav-link-doctors')?.classList.toggle('active', id === 'nav-link-doctors');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('nav-link-home')?.addEventListener('click', () => setLandingNavActive('nav-link-home'));
+      document.getElementById('nav-link-doctors')?.addEventListener('click', () => setLandingNavActive('nav-link-doctors'));
+
+      window.addEventListener('scroll', () => {
+        const sec = document.getElementById('verify-section');
+        if (!sec) return;
+        const rect = sec.getBoundingClientRect();
+        setLandingNavActive(rect.top <= 180 ? 'nav-link-doctors' : 'nav-link-home');
+      }, { passive: true });
+
+      bootApp(() => {
+        initLocalChatbot();
+        window.renderLandingDoctors = function () {
+          const grid = document.getElementById('landing-doctors-grid');
+          const isEn = typeof getAppLanguage === 'function' && getAppLanguage() === 'en';
+          if (grid && APP_STATE?.doctors) {
+            grid.innerHTML = APP_STATE.doctors.slice(0, 3).map(d => {
+              const name = isEn ? (d.name_en || d.name) : d.name;
+              const spec = isEn ? (d.specialty_en || d.specialty) : d.specialty;
+              const gov  = isEn ? (d.governorate_en || d.governorate) : d.governorate;
+              const stat = isEn ? (d.status === 'معتمد' ? 'Verified' : 'Pending') : d.status;
+              return `
+                <div class="doctor-showcase-card" style="cursor:pointer;" onclick="openDoctorProfileModal('${escapeHtml(d.id)}')">
+                  <div class="doctor-photo-wrap">
+                    <img src="${escapeHtml((d.avatar||'assets/doc-1.webp').replace(/doc-(\d)\.jpg/,'doc-$1.webp'))}" alt="${escapeHtml(name)}">
+                  </div>
+                  <div class="doctor-card-body">
+                    <h4>${escapeHtml(name)}</h4>
+                    <p>${escapeHtml(spec)} — ${escapeHtml(gov)}</p>
+                    <span class="badge ${d.status === 'معتمد' ? 'badge-success' : 'badge-warning'}">
+                      <span class="status-dot"></span>${escapeHtml(stat)} • <span class="bidi-ltr">${escapeHtml(d.syndicate_id)}</span>
+                    </span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        };
+        window.renderLandingDoctors();
+      });
+    });
+  </script>
+  <script defer src="js/gsap.min.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="nav.js?v=langfix1"></script>
+  <script defer src="nav-i18n.js?v=langfix1"></script>
+  <script defer src="admin-ui.js"></script>
+  <script defer src="doctor-flow.js?v=notrial1"></script>
+  <script defer src="extras.js?v=panel1"></script>
+  <script defer src="draft-menu.js?v=draftpage1"></script>
+  <script defer src="site-i18n.js?v=appfix2"></script>
+  <script defer src="tour.js?v=mintglass2"></script>
+  
+  <script defer src="enhance.js"></script>
+  <script defer src="heart-loader.js?v=appfix2"></script>
+<script defer src="live-update.js?v=live1"></script></body>
+</html>

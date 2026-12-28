@@ -1,0 +1,364 @@
+/* admin-ui.css: PIN screen + phone-friendly admin panel (cards instead of wide tables, compact selects) */
+.adm-pin-card{max-width:380px;width:100%;text-align:center}
+.adm-pin-icon{width:56px;height:56px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);display:flex;align-items:center;justify-content:center;margin:0 auto .7rem;font-size:26px}
+.adm-pin-card h3{margin:0 0 .25rem;font-family:var(--font-heading);color:var(--navy-slate)}
+.adm-pin-card p{margin:0 0 1rem;font-size:.85rem;color:var(--text-muted)}
+.adm-pin-input{text-align:center;letter-spacing:.7rem;font-weight:800;font-size:1.3rem;direction:ltr;padding:.7rem}
+.adm-pin-err{min-height:1.3em;font-size:.84rem;font-weight:700;color:var(--danger-text);margin:.5rem 0}
+.adm-pin-actions{display:flex;gap:.5rem}.adm-pin-actions .btn{flex:1}
+#adm-gate{position:fixed;inset:0;z-index:10001;background:var(--bg-mist,#EAF2F0);display:flex;align-items:center;justify-content:center;padding:1rem}
+#adm-gate .modal-card{box-shadow:var(--shadow-sm)}
+select.form-control{padding:.4rem 1.9rem .4rem .7rem;font-size:.86rem;min-height:0;height:2.3rem;border-radius:10px;font-weight:600;background-color:#fff}
+@media (max-width:720px){
+  .header-actions{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
+  .header-actions .btn-sm{padding:.3rem .65rem;font-size:.74rem}
+  .control-bar-inner{padding:0 1rem;gap:.5rem}
+  .control-bar-inner>strong{font-size:.88rem;line-height:1.5;flex:1 1 100%}
+  .control-bar-inner>div{flex:1 1 100%;justify-content:space-between}
+  .control-bar-inner select{flex:1;min-width:0;max-width:60%}
+  .container .table-wrap{overflow:visible}
+  .container table,.container thead,.container tbody,.container tr,.container td{display:block;width:100%}
+  .container thead{display:none}
+  .container tbody tr{background:#fff;border:1px solid var(--green-border);border-radius:14px;padding:.55rem .85rem;margin:.6rem 0;box-shadow:var(--shadow-xs)}
+  .container tbody td{border:0;padding:.38rem 0;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;font-size:.86rem;text-align:start}
+  .container tbody td::before{content:attr(data-label);flex:0 0 34%;max-width:34%;font-size:.76rem;font-weight:700;color:var(--text-muted)}
+  .container tbody td[colspan]::before{display:none}
+  .container tbody td[colspan]{display:block;text-align:center}
+  .container tbody td>*{min-width:0}
+  .container tbody td>div,.container tbody td>strong{text-align:end}
+  .container tbody td+td{border-top:1px dashed var(--bg-subtle)}
+  .container .card{padding:1rem}
+  .container .card-title{flex-wrap:wrap;gap:.4rem;font-size:1rem}
+  .container .grid-3{grid-template-columns:1fr 1fr;gap:.6rem}
+  .container .kpi-card{padding:.8rem}
+}
+html[data-theme="dark"] .container tbody tr{background:var(--bg-card)}
+html[data-theme="dark"] select.form-control{background-color:var(--bg-card)}
+@media (max-width:720px){
+  .container tbody td>*{flex:1 1 0;overflow-wrap:anywhere}
+  .container tbody td .badge{white-space:normal;max-width:100%}
+  .subnav-inner{flex-direction:column;align-items:stretch;overflow:visible;gap:.3rem}
+  .subnav-inner .tab-btn{width:100%;text-align:start;white-space:normal}
+}
+
+/* App font: El Messiri (free, OFL), bundled offline */
+@font-face{font-family:'El Messiri';src:url('fonts/ElMessiri.ttf') format('truetype');font-weight:400 700;font-display:swap}
+:root{--font-heading:'El Messiri',system-ui,sans-serif;--font-main:'El Messiri',system-ui,sans-serif}
+html,body,button,input,select,textarea{font-family:'El Messiri',system-ui,sans-serif}
+
+/* ===== Text-size friendly layout (system font scaling) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:anywhere;padding-bottom:calc(5.2rem + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,h4,p,li,td,th,label,small,.card,.card-title{overflow-wrap:anywhere;hyphens:auto}
+img,svg,video,canvas{max-width:100%;height:auto}
+svg,.icon,.close-btn,.chat-fab-bot-badge,.tour-q{flex:none}
+/* flex/grid children may shrink instead of pushing the layout wider */
+.card>*,.row>*,.list-row>*,[class*="-row"]>*,[class*="item"]>*{min-width:0}
+/* controls grow with the text instead of clipping it */
+button,.btn,input,select,textarea{height:auto;line-height:1.45}
+.btn,input,select,textarea{min-height:2.75em}
+.btn{white-space:normal;text-align:center;padding-block:.55em}
+input,select,textarea{padding-block:.5em;text-overflow:ellipsis;max-width:100%}
+input::placeholder,textarea::placeholder{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.92em}
+.badge,.face-badge,[class*="badge"]{white-space:normal;max-width:100%;line-height:1.4;display:inline-block}
+table{max-width:100%}
+/* floating shortcuts: small calm pills, icon centred in its circle, text beside it */
+#tour-btn,.chat-fab{width:auto !important;height:auto !important;min-height:0 !important;white-space:nowrap;gap:.42rem !important;
+  padding:.3rem .78rem .3rem .4rem !important;font-size:.8rem !important;font-family:'El Messiri',system-ui,sans-serif !important;font-weight:600 !important;line-height:1.3 !important;
+  background:rgba(38,74,55,.58) !important;color:#FFFFFF !important;border:1px solid rgba(255,255,255,.32) !important;box-shadow:0 2px 10px rgba(20,45,32,.22) !important;
+  -webkit-backdrop-filter:blur(9px) saturate(1.25);backdrop-filter:blur(9px) saturate(1.25);
+  max-width:calc(50vw - 20px);overflow:hidden;align-items:center}
+#tour-btn:hover,.chat-fab:hover{background:rgba(38,74,55,.7) !important;transform:none !important}
+#tour-btn{bottom:12px !important;padding:.3rem .4rem .3rem .78rem !important}
+.chat-fab{bottom:12px !important}
+#tour-btn .tour-q,.chat-fab-bot-badge{width:22px !important;height:22px !important;border-radius:50% !important;background:rgba(255,255,255,.2) !important;border:1px solid rgba(255,255,255,.3) !important;
+  display:flex !important;align-items:center;justify-content:center;padding:0;flex:none;line-height:1;color:#FFFFFF !important}
+.chat-fab-bot-badge svg{width:13px !important;height:13px !important;display:block;margin:0;transform:translateY(1.4px)}
+#tour-btn .tour-q svg{width:13px !important;height:13px !important;display:block;margin:0}
+.chat-fab-text,#tour-btn .tour-lbl{transform:translateY(.8px)}
+.chat-fab-text,#tour-btn .tour-lbl{display:inline !important;font-size:inherit !important;color:inherit !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#medr-fab{bottom:56px !important;max-width:calc(100vw - 28px);white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;min-height:0 !important;font-size:.72rem !important;padding:.3rem .7rem !important;background:rgba(38,74,55,.58) !important;color:#FFFFFF !important;border:1px solid rgba(255,255,255,.32) !important;box-shadow:0 2px 10px rgba(20,45,32,.22) !important;-webkit-backdrop-filter:blur(9px) saturate(1.25);backdrop-filter:blur(9px) saturate(1.25);font-family:'El Messiri',system-ui,sans-serif !important;font-weight:600;display:inline-flex;align-items:center}
+#medr-fab .medr-ic{width:14px;height:14px}
+/* v18: frosted menu panel, crisp vector close icons, header layout */
+.side-drawer{background:rgba(255,255,255,.58)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-inline-start:1px solid rgba(255,255,255,.5)}
+html[data-theme="dark"] .side-drawer{background:rgba(24,36,44,.58)!important;border-color:rgba(255,255,255,.14)}
+.drawer-header{background:rgba(255,255,255,.28)!important}
+html[data-theme="dark"] .drawer-header{background:rgba(255,255,255,.06)!important}
+.drawer-pill-group{background:rgba(255,255,255,.35)}
+.close-btn,.chat-close{display:inline-grid!important;place-items:center;padding:0!important;line-height:0;font-size:0!important}
+.close-btn svg,.chat-close svg{display:block;width:16px;height:16px;shape-rendering:geometricPrecision}
+.drawer-body *{transition:none}
+.header-inner{flex-wrap:nowrap!important}
+.header-actions{flex-wrap:nowrap!important}
+/* v18 dark theme: near-black, green as accent only, white text */
+html[data-theme="dark"]{--bg-page:#08090A;--bg-card:#121413;--bg-mist:#181B1A;--bg-subtle:#1D211F;--bg-cream:#101211;--bg-main:#08090A;--bg-warm:#101211;
+ --navy-slate:#FFFFFF;--text-primary:#FFFFFF;--text-secondary:#E4E9E7;--text-muted:#B3BDB9;--green-soft:#17211D;--green-border:#262C29;--green-dark:#5BBE9C;--green-teal:#5BBE9C;--green-emerald:#4EA388}
+html[data-theme="dark"] body{background:#08090A!important;color:#FFFFFF}
+html[data-theme="dark"] body .top-header,html[data-theme="dark"] body .control-bar,html[data-theme="dark"] body .card,html[data-theme="dark"] body .kpi-card,html[data-theme="dark"] body .modal-card,html[data-theme="dark"] body .doctor-card,html[data-theme="dark"] body .service-card,html[data-theme="dark"] body .site-footer,html[data-theme="dark"] body footer{background:#121413!important;border-color:#262C29!important}
+html[data-theme="dark"] body .side-drawer{background:rgba(18,20,19,.55)!important;border-color:rgba(255,255,255,.14)!important}
+html[data-theme="dark"] .hero-section,html[data-theme="dark"] .hero,html[data-theme="dark"] .hero-reference,html[data-theme="dark"] .section-band.mist,html[data-theme="dark"] .section-band.white,html[data-theme="dark"] .section-band.warm{background:#0C0E0D!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .form-control{background:#0B0D0C!important;border-color:#2A312E!important;color:#FFFFFF!important}
+html[data-theme="dark"] table th{background:#181B1A!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] p,html[data-theme="dark"] span,html[data-theme="dark"] label,html[data-theme="dark"] li,html[data-theme="dark"] td,html[data-theme="dark"] a:not(.btn){color:#FFFFFF}
+/* slider: smooth, light glass */
+.font-counter-box{background:rgba(255,255,255,.35)!important;border-color:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="dark"] .font-counter-box{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}
+.font-range{touch-action:pan-y;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:rgba(46,90,68,.25)}
+.font-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#2E6650;border:2px solid #fff}
+html{transition:none}
+html,body{max-width:100vw;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+/* v18: header + floating pills keep a fixed size so big font settings never break them */
+.top-header .btn{font-size:13px!important;padding:0 12px!important;min-height:38px!important;height:38px;white-space:nowrap;line-height:1}
+.top-header .menu-toggle-btn,.top-header .theme-toggle-btn{width:40px!important;height:40px!important}
+.header-inner{padding:8px 12px!important;gap:6px!important}
+.header-actions{gap:6px!important}
+#tour-btn,.chat-fab{font-size:13px!important}
+.font-range{background:rgba(120,150,135,.45)!important}
+html[data-theme="dark"] body input.font-range,body input.font-range{padding:0!important;border:0!important;height:6px!important;border-radius:6px;background:rgba(255,255,255,.28)!important;box-shadow:none}
+html[data-theme="dark"] body input.font-range{background:rgba(255,255,255,.3)!important}
+input.font-range::-webkit-slider-runnable-track{height:6px;background:transparent}
+input.font-range::-webkit-slider-thumb{margin-top:-8px;background:#5BBE9C!important;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+html[data-theme="dark"] .font-counter-box{background:rgba(255,255,255,.06)!important}
+.font-step-btn{background:rgba(46,102,80,.75)!important}
+/* v19: visible font-size slider bar with filled part */
+html body input.font-range,html[data-theme="dark"] body input.font-range{-webkit-appearance:none;appearance:none;width:100%;height:30px!important;margin:6px 0 0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none;border-radius:0;cursor:pointer;touch-action:pan-x}
+html body input.font-range::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(to right,#2E9E78 0,#5BBE9C var(--fill,40%),rgba(120,150,135,.45) var(--fill,40%),rgba(120,150,135,.45) 100%);border:1px solid rgba(46,102,80,.5)}
+html[data-theme="dark"] body input.font-range::-webkit-slider-runnable-track{background:linear-gradient(to right,#2E9E78 0,#5BBE9C var(--fill,40%),rgba(255,255,255,.22) var(--fill,40%),rgba(255,255,255,.22) 100%);border:1px solid rgba(255,255,255,.3)}
+html body input.font-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff!important;border:3px solid #2E9E78;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+html body input.font-range::-moz-range-track{height:10px;border-radius:10px;background:rgba(120,150,135,.45)}
+html body input.font-range::-moz-range-progress{height:10px;border-radius:10px;background:#5BBE9C}
+html body input.font-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #2E9E78}
+/* v19: patient registration face photos use the same upload card look */
+.x-face-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.x-face-thumbs img{width:56px;height:56px;object-fit:cover;border-radius:12px;border:2px solid #5BBE9C}
+.x-face-consent{display:flex;gap:.5rem;align-items:flex-start;margin-top:.6rem;font-size:.85rem}
+html body input.font-range{direction:ltr}
+/* v20: upload cards + consent checkbox: centred, sized in em so they follow the font slider */
+.upload-modern-card{align-items:center;gap:.8em;padding:.8em 1em}
+.upload-icon-badge{width:2.7em!important;height:2.7em!important;font-size:1rem;border-radius:.8em;display:flex!important;align-items:center;justify-content:center;flex:none;line-height:0}
+.upload-icon-badge svg{width:1.4em!important;height:1.4em!important;display:block;margin:0}
+.upload-card-text{flex:1 1 auto;min-width:0;align-self:center;justify-content:center;gap:.2em}
+.upload-card-title{line-height:1.4}
+.upload-card-hint{line-height:1.5}
+.x-face-consent{display:flex;align-items:center;gap:.7em;margin-top:.8em;padding:.6em .8em;border:1px solid rgba(46,102,80,.25);border-radius:.8em;font-size:.9rem;line-height:1.7}
+.x-face-consent input[type=checkbox]{flex:none;width:1.4em;height:1.4em;margin:0;accent-color:#2E9E78;cursor:pointer}
+.x-face-consent span{flex:1 1 auto;min-width:0}
+.x-face-thumbs img{width:3.4em;height:3.4em;border-radius:.8em}
+.upload-preview-thumb{width:3em;height:3em}
+.font-step-btn{min-width:2.4em;min-height:2.4em;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.x-face-consent{direction:rtl;text-align:right}
+.upload-card-title{font-size:calc(8px + .3rem)!important;line-height:1.35}
+.upload-card-hint,.upload-card-text small,.upload-card-text span+span{font-size:calc(6px + .28rem)!important;line-height:1.35}
+.x-face-consent,.x-face-consent span{font-size:calc(7px + .28rem)!important;line-height:1.5}
+
+/* invisible scrollbars (scrolling still works) */
+html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;scrollbar-color:transparent transparent!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0!important;height:0!important;background:transparent!important;display:none!important}
+
+/* site-wide background: app icon + name, fixed and centered; glass cards */
+.scan-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:.35em;padding:0 4vw;font-size:min(10vw,16vh,160px);opacity:.22;transform:translateZ(0);will-change:transform;color:var(--green-dark,#1E4233);overflow:hidden}
+.scan-bg img{height:1.6em;width:auto;flex:none}
+.scan-bg span{font-family:var(--font-heading);font-weight:800;line-height:1;white-space:nowrap}
+html[data-theme="dark"] .scan-bg{opacity:.3;color:#fff}
+@media (max-aspect-ratio:1/1){.scan-bg{flex-direction:column;gap:.25em;font-size:min(13vw,6.5vh);opacity:.36}html[data-theme="dark"] .scan-bg{opacity:.38}.scan-bg img{height:4.2em}}
+body .card,body .kpi-card,body .service-card,body .doctor-card{background-color:rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(7px) saturate(1.5);backdrop-filter:blur(7px) saturate(1.5);border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 32px rgba(30,66,51,.14),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-theme="dark"] body .card,html[data-theme="dark"] body .kpi-card,html[data-theme="dark"] body .service-card,html[data-theme="dark"] body .doctor-card{background-color:rgba(14,18,17,.4)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="dark"] body .hero-section,html[data-theme="dark"] body .hero,html[data-theme="dark"] body .hero-reference,html[data-theme="dark"] body .section-band.mist,html[data-theme="dark"] body .section-band.white,html[data-theme="dark"] body .section-band.warm,body .hero-section,body .hero,body .hero-reference,body .section-band.mist,body .section-band.white,body .section-band.warm{background:transparent!important}
+
+/* glass everywhere */
+body .card,body .kpi-card,body .service-card,body .doctor-card,body .doctor-showcase-card,body .otp-box,body .active-patient-box,body .upload-modern-card,body .modal-card,body .top-header,body .control-bar-inner,body .sub-navbar,body .table-wrap,body .scan-card,body .scan-privacy,body .side-drawer{background-color:rgba(255,255,255,.5)!important;background-image:none!important;-webkit-backdrop-filter:blur(9px) saturate(1.5)!important;backdrop-filter:blur(9px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 8px 28px rgba(30,66,51,.12),inset 0 1px 0 rgba(255,255,255,.65)!important}
+body .modal-card,body .side-drawer{background-color:rgba(255,255,255,.78)!important}
+body .top-header{background-color:rgba(255,255,255,.7)!important;border-radius:0!important}
+body .table-wrap,body .card .card,body .card .table-wrap,body .card .otp-box,body .card .active-patient-box,body .card .upload-modern-card,body .card .kpi-card{box-shadow:none!important}
+html[data-theme="dark"] body .card,html[data-theme="dark"] body .kpi-card,html[data-theme="dark"] body .service-card,html[data-theme="dark"] body .doctor-card,html[data-theme="dark"] body .doctor-showcase-card,html[data-theme="dark"] body .otp-box,html[data-theme="dark"] body .active-patient-box,html[data-theme="dark"] body .upload-modern-card,html[data-theme="dark"] body .modal-card,html[data-theme="dark"] body .top-header,html[data-theme="dark"] body .control-bar-inner,html[data-theme="dark"] body .sub-navbar,html[data-theme="dark"] body .table-wrap,html[data-theme="dark"] body .scan-card,html[data-theme="dark"] body .scan-privacy,html[data-theme="dark"] body .side-drawer{background-color:rgba(14,18,17,.5)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html[data-theme="dark"] body .modal-card,html[data-theme="dark"] body .side-drawer{background-color:rgba(14,18,17,.8)!important}
+html[data-theme="dark"] body .top-header{background-color:rgba(10,12,11,.72)!important}
+html[data-theme="dark"] body .table-wrap,html[data-theme="dark"] body .card .card,html[data-theme="dark"] body .card .table-wrap,html[data-theme="dark"] body .card .otp-box,html[data-theme="dark"] body .card .active-patient-box,html[data-theme="dark"] body .card .upload-modern-card,html[data-theme="dark"] body .card .kpi-card{box-shadow:none!important}
+body .modal-backdrop{background:rgba(0,0,0,.25)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body .sub-navbar,body .sub-navbar.doctor-theme,body .sub-navbar.moh-theme{background-color:rgba(46,102,80,.82)!important;border:1px solid rgba(255,255,255,.3)!important}
+html[data-theme="dark"] body .sub-navbar,html[data-theme="dark"] body .sub-navbar.doctor-theme,html[data-theme="dark"] body .sub-navbar.moh-theme{background-color:rgba(28,58,47,.78)!important}
+
+/* header wrap on phones: action buttons must never be clipped */
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap !important; }
+  .header-actions { flex: 1 1 100% !important; justify-content: center !important; width: 100%; }
+  .header-actions .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+
+/* tabs strip: neutral glass, readable labels, solid active tab */
+html body .sub-navbar,html body .sub-navbar.doctor-theme,html body .sub-navbar.moh-theme{background-color:rgba(255,255,255,.5)!important;background-image:none!important;-webkit-backdrop-filter:blur(9px) saturate(1.5)!important;backdrop-filter:blur(9px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 8px 28px rgba(30,66,51,.12),inset 0 1px 0 rgba(255,255,255,.65)!important}
+html body .sub-navbar .tab-btn{color:#1f3a30!important;background:transparent!important}
+html body .sub-navbar .tab-btn:hover{background:rgba(46,102,80,.14)!important;color:#12281f!important}
+html body .sub-navbar .tab-btn.active{background:#2e6650!important;color:#fff!important}
+html[data-theme="dark"] body .sub-navbar,html[data-theme="dark"] body .sub-navbar.doctor-theme,html[data-theme="dark"] body .sub-navbar.moh-theme{background-color:rgba(14,18,17,.5)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html[data-theme="dark"] body .sub-navbar .tab-btn{color:#e4ece8!important;background:transparent!important}
+html[data-theme="dark"] body .sub-navbar .tab-btn:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+html[data-theme="dark"] body .sub-navbar .tab-btn.active{background:#3f8a6b!important;color:#fff!important}
+
+/* header v2: no logo, one row: actions on one side, theme toggle + menu on the other */
+html body .top-header .brand-logo{display:none!important}
+html body .top-header .header-inner{flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:.45rem!important}
+html body .top-header .header-start{flex:0 0 auto!important;gap:.4rem!important}
+html body .top-header .header-actions{flex:1 1 auto!important;width:auto!important;min-width:0;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:.3rem!important}
+html body .top-header .header-actions .btn{flex:0 1 auto!important;min-width:0;white-space:nowrap}
+@media (max-width:640px){
+  html body .top-header .header-inner{padding:.5rem .55rem!important}
+  html body .top-header .header-actions .btn{padding:.38rem .5rem!important;font-size:.72rem!important;min-height:36px}
+  html body .top-header .menu-toggle-btn,html body .top-header .theme-toggle-btn{width:36px;height:36px;flex:0 0 auto}
+}
+
+/* header v3: action buttons on the far edge */
+html body .top-header .header-actions{flex:0 1 auto!important;margin-inline-start:auto!important;justify-content:flex-end!important}
+
+/* active-profile bar: same card look as the page, smaller buttons */
+body .control-bar{margin:.85rem 1rem 0 !important}
+body .control-bar-inner{max-width:1240px;padding:.7rem .85rem !important;border-radius:1.1rem !important;gap:.55rem !important}
+body .control-bar-inner .active-patient-wrap{flex:1 1 100%;display:flex;align-items:center;gap:.6rem}
+body .control-bar-inner .active-patient-label{font-size:.8rem}
+body .control-bar-inner .active-patient-box{box-shadow:none !important;padding:.3rem .7rem !important;min-height:0}
+body .control-bar-inner>div:last-child{flex:1 1 100%;display:flex;gap:.4rem !important;justify-content:flex-start}
+body .control-bar-inner .btn-sm{padding:.28rem .7rem !important;font-size:.72rem !important;min-height:0 !important;width:auto !important;flex:0 0 auto}
+
+/* theme parity: identical layout/heights in light & dark; only colors differ */
+html body .side-drawer{width:min(330px,88vw)!important;border-width:0!important;border-inline-start-width:1px!important;border-inline-start-style:solid!important}
+html body .drawer-header{height:4rem!important;min-height:4rem!important;max-height:4rem!important;padding:0 1rem!important;border-bottom-width:1px!important;border-bottom-style:solid!important;box-sizing:border-box!important}
+html body .drawer-header .close-btn{width:2.22rem!important;height:2.22rem!important;min-width:2.22rem!important;min-height:2.22rem!important;border-width:1px!important;border-style:solid!important;box-sizing:border-box!important;flex:0 0 2.22rem!important}
+html body .drawer-body{padding:.89rem 1rem 1.33rem!important;gap:.89rem!important;box-sizing:border-box!important}
+html body .drawer-section-label{font-size:.72rem!important;line-height:1.11rem!important;min-height:1.11rem!important;margin:0 0 .44rem!important}
+html body .drawer-link{height:2.89rem!important;min-height:2.89rem!important;max-height:2.89rem!important;padding:0 .78rem!important;margin:0 0 .33rem!important;border-width:1px!important;border-style:solid!important;border-radius:12px!important;font-size:.83rem!important;line-height:1.4!important;box-sizing:border-box!important}
+html body .drawer-link span{line-height:1.4!important}
+html body .drawer-pill-group{height:2.78rem!important;min-height:2.78rem!important;max-height:2.78rem!important;padding:.28rem!important;gap:.33rem!important;border-width:1px!important;border-style:solid!important;border-radius:12px!important;box-sizing:border-box!important}
+html body .drawer-pill{height:2.11rem!important;min-height:2.11rem!important;max-height:2.11rem!important;padding:0 .44rem!important;border-width:1px!important;border-style:solid!important;border-color:transparent!important;border-radius:9px!important;font-size:.78rem!important;line-height:1.4!important;box-sizing:border-box!important}
+html body .font-counter-box{padding:.56rem!important;margin-top:.44rem!important;gap:.33rem!important;border-width:1px!important;border-style:solid!important;border-radius:12px!important;box-sizing:border-box!important}
+html body .font-counter-row{height:2.44rem!important;min-height:2.44rem!important}
+html body .font-step-btn{width:2.44rem!important;height:2.44rem!important;min-width:2.44rem!important;min-height:2.44rem!important;max-height:2.44rem!important;border-width:1px!important;border-style:solid!important;border-radius:10px!important;font-size:.94rem!important;line-height:1!important;box-sizing:border-box!important;flex:0 0 2.44rem!important}
+html body .font-counter-val{font-size:.83rem!important;line-height:2.44rem!important}
+html body input.font-range{height:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important}
+html body .card,html body .kpi-card,html body .service-card,html body .doctor-card,html body .modal-card,html body .sub-navbar,html body .scan-card,html body .scan-privacy,html body .btn,html body input,html body select,html body textarea,html body .form-control{border-width:1px!important;border-style:solid!important;box-sizing:border-box!important}
+html body .chat-msg.bot,html body .toast,html body .btn-navy{border-width:1px!important;border-style:solid!important;box-sizing:border-box!important}
+
+/* live font scale: drawer text follows slider smoothly */
+html body .side-drawer .toggle-title{font-size:.83rem!important;line-height:1.35!important}
+html body .side-drawer .toggle-desc{font-size:.72rem!important;line-height:1.35!important}
+html body .side-drawer{font-size:1rem}
+
+/* header option 4 coordinated (sunmoon4): sun+clouds / moon+stars share center, size, gold, crossfade */
+html body .top-header{position:sticky;overflow:hidden;isolation:isolate;transition:background-color .6s ease,color .6s ease}
+html body .top-header .header-inner{position:relative;z-index:2}
+html body .top-header::before,html body .top-header::after{content:"";position:absolute;pointer-events:none;z-index:0}
+/* day rays: same 54px halo ring the stars occupy at night, gold sparkle like stars */
+html body .top-header::before{width:54px;height:54px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(244,213,138,.95) 0deg 7deg,transparent 7deg 30deg);-webkit-mask:radial-gradient(circle,transparent 0 39%,#000 40% 57%,transparent 58%);mask:radial-gradient(circle,transparent 0 39%,#000 40% 57%,transparent 58%);animation:nhw-sun-in .6s ease both,nhw-sun-spin 46s linear infinite,nhw-sparkle 3.6s ease-in-out .6s infinite alternate}
+/* day disc: 32px, exactly the moon's size, same center; clouds where star pairs sit */
+html body .top-header::after{inset:0;animation:nhw-sun-in .6s ease both;background:
+ radial-gradient(circle 16px at 50% 50%,#ffc21c 0 96%,transparent 100%),
+ radial-gradient(circle 16px at 50% 50%,rgba(255,194,28,.35) 0 60%,transparent 100%),
+ radial-gradient(ellipse 34px 15px at 39.5% 60%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse 22px 18px at 41.5% 47%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse 34px 15px at 60.5% 60%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse 22px 18px at 58.5% 47%,rgba(190,232,216,.92) 0 96%,transparent 100%)}
+@keyframes nhw-sun-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes nhw-sparkle{from{opacity:.72}to{opacity:1}}
+@keyframes nhw-sun-in{from{opacity:0}to{opacity:1}}
+@keyframes nhw-moon-in{from{opacity:0}to{opacity:1}}
+/* night stars: symmetric pairs mirroring cloud positions, same gold, same 3.6s sparkle rhythm as rays */
+html[data-theme="dark"] body .top-header::before{inset:0;width:auto;height:auto;left:0;top:0;transform:none;border-radius:0;-webkit-mask:none;mask:none;animation:nhw-moon-in .6s ease both,nhw-sparkle 3.6s ease-in-out .6s infinite alternate;background:
+ radial-gradient(circle 2px at 41.5% 47%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 2px at 58.5% 47%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 39.5% 60%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 60.5% 60%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 44% 30%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 56% 30%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 1.4px at 34% 44%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.4px at 66% 44%,#fff3cf 0 96%,transparent 100%)}
+/* night moon: 32px upright crescent, same center/size/glow weight as sun disc */
+html[data-theme="dark"] body .top-header::after{inset:auto;width:32px;height:32px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:transparent;box-shadow:inset 10px 0 0 0 #f4d58a;filter:drop-shadow(0 0 7px rgba(244,213,138,.45));animation:nhw-moon-in .6s ease both}
+@media (max-width:640px){
+ html body .top-header::before{width:42px;height:42px}
+ html body .top-header::after{background:
+  radial-gradient(circle 12.5px at 50% 50%,#ffc21c 0 96%,transparent 100%),
+  radial-gradient(ellipse 22px 11px at 40% 62%,rgba(190,232,216,.85) 0 96%,transparent 100%),
+  radial-gradient(ellipse 22px 11px at 60% 62%,rgba(190,232,216,.85) 0 96%,transparent 100%)}
+ html[data-theme="dark"] body .top-header::before{inset:0;width:auto;height:auto}
+ html[data-theme="dark"] body .top-header::after{width:25px;height:25px;box-shadow:inset 8px 0 0 0 #f4d58a}
+}
+@media (prefers-reduced-motion:reduce){
+ html body .top-header::before,html body .top-header::after{animation:none!important}
+ html body .top-header{transition:none!important}
+}
+
+/* resp1: fluid header — sun/moon + buttons adapt phone/iPad/desktop, no overflow */
+html,body{overflow-x:clip}
+html body .top-header{--nhw-disc:clamp(22px,4.2vw,32px);--nhw-halo:calc(var(--nhw-disc)*1.7)}
+html body .top-header .header-inner{max-width:100%;box-sizing:border-box;flex-wrap:wrap!important;row-gap:.35rem;padding-inline:clamp(.55rem,2.5vw,1.5rem)!important}
+html body .top-header .header-actions{flex-wrap:wrap!important;min-width:0}
+html body .top-header .header-actions .btn{font-size:clamp(.7rem,1.6vw,.9rem)!important;padding:.45em .9em!important;max-width:46vw;text-overflow:ellipsis;overflow:hidden}
+html body .top-header .menu-toggle-btn,html body .top-header .theme-toggle-btn{width:clamp(34px,6vw,42px);height:clamp(34px,6vw,42px);flex:0 0 auto}
+html body .top-header::before{width:var(--nhw-halo);height:var(--nhw-halo)}
+html body .top-header::after{background:
+ radial-gradient(circle calc(var(--nhw-disc)/2) at 50% 50%,#ffc21c 0 96%,transparent 100%),
+ radial-gradient(circle calc(var(--nhw-disc)/2) at 50% 50%,rgba(255,194,28,.35) 0 60%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-disc)*1.05) calc(var(--nhw-disc)*.47) at 39.5% 60%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-disc)*.68) calc(var(--nhw-disc)*.56) at 41.5% 47%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-disc)*1.05) calc(var(--nhw-disc)*.47) at 60.5% 60%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-disc)*.68) calc(var(--nhw-disc)*.56) at 58.5% 47%,rgba(190,232,216,.92) 0 96%,transparent 100%)}
+html[data-theme="dark"] body .top-header::before{inset:0;width:auto;height:auto}
+html[data-theme="dark"] body .top-header::after{width:var(--nhw-disc);height:var(--nhw-disc);box-shadow:inset calc(var(--nhw-disc)*.31) 0 0 0 #f4d58a}
+@media (max-width:480px){html body .top-header .header-actions .btn{max-width:38vw}}
+
+/* resp2: decor stage — moon/sun+stars/clouds live in a centered proportional stage,
+   same composition phone/iPad/desktop, never squeezed under buttons */
+html body .top-header{--nhw-stage:clamp(128px,34vw,340px);--nhw-disc:clamp(24px,3.4vw,32px)}
+/* reserve a real center gap so buttons never cover the scene */
+html body .top-header .header-inner{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:clamp(.3rem,2vw,1rem)}
+html body .top-header .header-start{flex:0 0 auto;display:flex;gap:.35rem}
+html body .top-header .header-actions{flex:0 1 auto;min-width:0;flex-wrap:nowrap!important}
+html body .top-header .header-actions .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){
+  html body .top-header{--nhw-stage:clamp(104px,30vw,150px)}
+  html body .top-header .header-actions .btn{font-size:.68rem!important;padding:.4em .55em!important;max-width:30vw}
+  html body .top-header .menu-toggle-btn,html body .top-header .theme-toggle-btn{width:34px;height:34px}
+}
+/* day: sun disc + clouds inside stage box (positions % of stage, like desktop) */
+html body .top-header::after{inset:auto;left:50%;top:0;width:var(--nhw-stage);height:100%;transform:translateX(-50%);background:
+ radial-gradient(circle calc(var(--nhw-disc)/2) at 50% 50%,#ffc21c 0 96%,transparent 100%),
+ radial-gradient(circle calc(var(--nhw-disc)*.9) at 50% 50%,rgba(255,194,28,.28) 0 55%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-stage)*.16) calc(var(--nhw-disc)*.42) at 18% 62%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-stage)*.11) calc(var(--nhw-disc)*.5) at 24% 46%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-stage)*.16) calc(var(--nhw-disc)*.42) at 82% 62%,rgba(190,232,216,.92) 0 96%,transparent 100%),
+ radial-gradient(ellipse calc(var(--nhw-stage)*.11) calc(var(--nhw-disc)*.5) at 76% 46%,rgba(190,232,216,.92) 0 96%,transparent 100%)}
+/* night: stars inside same stage, symmetric pairs */
+html[data-theme="dark"] body .top-header::before{inset:auto;left:50%;top:0;width:var(--nhw-stage);height:100%;transform:translateX(-50%);background:
+ radial-gradient(circle 2px at 24% 46%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 2px at 76% 46%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 18% 62%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 82% 62%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 32% 26%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 1.6px at 68% 26%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle 1.4px at 8% 40%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.4px at 92% 40%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.3px at 40% 76%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle 1.3px at 60% 76%,#fff3cf 0 96%,transparent 100%)}
+html[data-theme="dark"] body .top-header::after{width:var(--nhw-disc);height:var(--nhw-disc);left:50%;top:50%;transform:translate(-50%,-50%)}
+
+/* resp3: header scene scales with font-size slider (rem-based, vw-capped) */
+html body .top-header{--nhw-disc:min(1.78rem,11vw);--nhw-stage:min(18.9rem,40vw);--nhw-halo:calc(var(--nhw-disc)*1.7)}
+html body .top-header .header-inner{gap:clamp(.3rem,2vw,1rem)}
+html body .top-header .menu-toggle-btn,html body .top-header .theme-toggle-btn{width:min(2.33rem,11vw);height:min(2.33rem,11vw)}
+html[data-theme="dark"] body .top-header::before{background:
+ radial-gradient(circle .11rem at 24% 46%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle .11rem at 76% 46%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle .09rem at 18% 62%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle .09rem at 82% 62%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle .09rem at 32% 26%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle .09rem at 68% 26%,#f4d58a 0 96%,transparent 100%),
+ radial-gradient(circle .08rem at 8% 40%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle .08rem at 92% 40%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle .07rem at 40% 76%,#fff3cf 0 96%,transparent 100%),
+ radial-gradient(circle .07rem at 60% 76%,#fff3cf 0 96%,transparent 100%)}
+@media (max-width:640px){
+ html body .top-header{--nhw-stage:min(18.9rem,40vw)}
+ html body .top-header .menu-toggle-btn,html body .top-header .theme-toggle-btn{width:min(1.9rem,11vw);height:min(1.9rem,11vw)}
+}
+
+input[name="specialty"]::placeholder{opacity:.45}

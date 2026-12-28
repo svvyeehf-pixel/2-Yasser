@@ -1,0 +1,82 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسودة — طلب الطبيب | NHW</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;padding:18px;background:var(--bg,#f4f8f6);color:var(--navy-slate,#17352a)}
+.wrap{max-width:760px;margin:auto}
+.card{background:linear-gradient(160deg,var(--bg-card,#fff),#eef6f2);border:1px solid var(--green-border,#c9ddd4);border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 14px 36px rgba(10,80,55,.14)}
+.live{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:#5b6b62;margin:8px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 9px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+h1{margin:.2rem 0}.ok{color:#137333}.bad{color:#b3261e}.warn{color:#8a6100}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+figure{margin:0}figure img{width:100%;border-radius:12px;border:1px solid #ddd;max-height:320px;object-fit:contain;background:#fff}
+figcaption{font-weight:800;text-align:center;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #d7e5dd}
+.btn{display:inline-block;background:#0b7a55;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;border:0;cursor:pointer}
+.btn2{background:transparent;color:inherit;border:1px solid #9db8ab}
+textarea{width:100%;box-sizing:border-box;border:1px solid #9db8ab;border-radius:12px;padding:12px;font:inherit;margin:8px 0;background:transparent;color:inherit}
+.codebox{direction:ltr;text-align:center;font-size:1.5rem;font-weight:900;letter-spacing:2px;background:#ecfdf5;border:2px dashed #0b7a55;border-radius:14px;padding:16px;margin:12px 0;color:#14532d}
+@media(prefers-color-scheme:dark){.codebox{background:rgba(80,200,120,.14);color:#b9f2c9}}
+</style></head><body><div class="wrap">
+<div class="card" id="box">جاري تحميل طلبك...</div>
+<p><a class="btn btn2" href="index.html">← الرجوع للموقع</a></p>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('box');
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var info=null; try{info=JSON.parse(localStorage.getItem('nhw_pending_doctor')||'null');}catch(e){}
+  if(!info||!info.id){box.innerHTML='<h1>📝 المسودة</h1><p>لا يوجد طلب محفوظ على هذا الجهاز. كل جهاز بيشوف طلبه هو بس، فافتح المسودة من نفس الجهاز اللي سجلت منه.</p>';return;}
+  var lastStatus='',timer=null,busy=false;
+  function load(lite){
+    if(busy)return; busy=true;
+  fetch('/api?action=doctor_status&_='+Date.now(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({doctor_id:info.id,code:info.code||'',lite:!!lite})})
+  .then(function(r){return r.json();}).then(function(r){ busy=false;
+    if(!r.ok){if(!lite)box.innerHTML='<h1>📝 المسودة</h1><p>'+esc(r.message||'تعذر تحميل الطلب.')+'</p>';schedule();return;}
+    if(lite&&r.status===lastStatus){schedule();return;}
+    lastStatus=r.status;
+    if(lite){load(false);return;}
+    var p=r.profile||{};
+    var title=r.status==='معتمد'?'<h1 class="ok">✅ تم تأكيد طلبك</h1><p>بياناتك أهي، وده كود تسجيل الدخول الخاص بيك:</p>'
+      :r.status==='مرفوض'?'<h1 class="bad">❌ تم رفض الطلب</h1>'
+      :'<h1 class="warn">⏳ طلبك قيد المراجعة</h1>';
+    var rows=[['الاسم الكامل',p.name||r.name],['الوظيفة / الدور في الموقع',p.role||'طبيب / مسعف'],
+      ['التخصص',p.specialty],['رقم القيد النقابي',p.syndicate_id],['الهاتف',p.phone],['العمر',p.age],
+      ['المحافظة',p.governorate],['العنوان',p.address],['جهة العمل',p.facility_name],['نوع الجهة',p.facility_type],
+      ['تاريخ إرسال الطلب',p.submitted_at],['حالة الطلب',r.status]]
+      .filter(function(x){return x[1];})
+      .map(function(x){return '<div class="row"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('');
+    function fig(src,label){return src?'<figure><img src="'+src+'" alt="'+esc(label)+'"><figcaption>'+esc(label)+'</figcaption></figure>':'';}
+    var imgs=fig(p.face_photo,'صورة الوجه')+fig(p.degree_image,'شهادة التخرج')+fig(p.license_card_image,'كارنيه الأطباء');
+    var reply=(r.admin_reply||r.reason)?'<p><b>رد الإدارة:</b> '+esc(r.admin_reply||r.reason)+'</p>':'';
+    var accby=(r.status==='معتمد'&&r.accepted_by)?'<p>تم قبولك من قبل '+esc(r.accepted_by.name)+' · '+esc(r.accepted_by.device_name)+' ('+esc(r.accepted_by.device_type)+')</p>':'';
+    var codebox=(r.status==='معتمد'&&r.login_code)?'<div class="codebox" id="login-code">'+esc(r.login_code)+'</div><p style="text-align:center"><button class="btn btn2" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'login-code\').textContent);this.textContent=\'تم النسخ ✅\'">نسخ الكود</button></p><p>احفظ الكود ده، هو كود دخولك الخاص ومش بيظهر غير على جهازك.</p>':'';
+    var live=(r.status!=='معتمد'&&r.status!=='مرفوض')?'<div class="live"><span class="dot"></span>بيتحدث تلقائيًا — أول ما الإدارة تقرر هيظهر هنا من غير ما تعمل ريفريش</div>':'';
+    var enter=r.status==='معتمد'?'<p style="margin-top:16px"><a class="btn" href="index.html#doctor-login">دخول حسابي كطبيب ←</a></p>':'';
+    var appeal=r.status==='مرفوض'?'<h3>استئناف / رد على الإدارة</h3><textarea id="appeal-msg" rows="3" placeholder="اكتب رسالتك للإدارة... هتوصلهم على الإيميل وردهم هيظهر هنا في المسودة"></textarea><p><button class="btn" id="appeal-send">إرسال الاستئناف</button> <span id="appeal-state"></span></p>':'';
+    box.innerHTML=title+live+accby+codebox+reply+rows+(imgs?'<h3>صور الطلب</h3><div class="grid">'+imgs+'</div>':'')+appeal+enter;
+    var send=document.getElementById('appeal-send');
+    if(send)send.onclick=function(){
+      var msg=document.getElementById('appeal-msg').value.trim(),st=document.getElementById('appeal-state');
+      if(msg.length<5){st.textContent='اكتب رسالة الاستئناف أولاً (5 أحرف على الأقل).';return;}
+      send.disabled=true;st.textContent='جاري إرسال الاستئناف للإدارة...';
+      fetch('/api?action=doctor_appeal',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({doctor_id:info.id,code:info.code||'',message:msg})})
+      .then(function(x){return x.json();}).then(function(x){
+        if(x&&x.ok){lastStatus='';load(false);}
+        else{send.disabled=false;st.textContent=(x&&x.message)||'تعذر إرسال الاستئناف. حاول تاني.';}
+      }).catch(function(){send.disabled=false;st.textContent='تعذر إرسال الاستئناف. حاول تاني.';});
+    };
+    schedule();
+  }).catch(function(){busy=false;if(!lite)box.innerHTML='<h1>📝 المسودة</h1><p>تعذر الاتصال بالسيرفر. بنحاول تاني تلقائيًا…</p>';schedule();});
+  }
+  function schedule(){clearTimeout(timer);if(lastStatus==='معتمد')return;timer=setTimeout(function(){load(true);},document.hidden?10000:(lastStatus==='مرفوض'?10000:3000));}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load(true);});
+  window.addEventListener('focus',function(){load(true);});
+  window.addEventListener('pageshow',function(){load(true);});
+  load(false);
+})();
+</script><script src="live-update.js?v=live1"></script></body></html>

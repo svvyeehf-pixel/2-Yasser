@@ -1,0 +1,20 @@
+/* NHW beating-heart loading transition between sections/pages */
+#nhw-heart-loader{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 120% at 50% 38%,rgba(16,84,74,.96),rgba(4,32,30,.98) 70%);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s;pointer-events:none}
+#nhw-heart-loader.on{opacity:1;visibility:visible;pointer-events:auto}
+.nhw-heart-wrap{position:relative;width:min(46vw,210px);height:min(46vw,210px);display:grid;place-items:center}
+.nhw-heart-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.nhw-heart-ring circle{fill:none;stroke-linecap:round}
+.nhw-heart-ring .track{stroke:rgba(255,255,255,.16);stroke-width:7}
+.nhw-heart-ring .bar{stroke:#2ee6a8;stroke-width:7;stroke-dasharray:120 440;filter:drop-shadow(0 0 8px rgba(46,230,168,.8));animation:nhwRingSpin 1.05s linear infinite;transform-origin:50% 50%}
+@keyframes nhwRingSpin{to{transform:rotate(360deg)}}
+.nhw-heart-pulse{position:absolute;inset:9%;border:2px solid rgba(255,92,120,.55);border-radius:50%;animation:nhwPulse 1.15s ease-out infinite}
+.nhw-heart-pulse.p2{animation-delay:.38s}
+@keyframes nhwPulse{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.nhw-heart-svg{position:relative;z-index:2;display:block;margin:auto;width:58%;height:58%;filter:drop-shadow(0 14px 28px rgba(255,45,85,.45));transform-origin:50% 55%;animation:nhwHeartBeat 1.15s ease-in-out infinite}
+@keyframes nhwHeartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(.97)}42%{transform:scale(1.11)}58%{transform:scale(1)}}
+.nhw-heart-ecg{stroke:#fff;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:nhwHeartEcg 1.15s linear infinite}
+@keyframes nhwHeartEcg{0%{stroke-dashoffset:90;opacity:0}18%{opacity:1}72%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-90;opacity:0}}
+.nhw-heart-text{color:#eafff6;font-family:inherit;font-size:1.06rem;font-weight:700;letter-spacing:.02em;text-align:center}
+.nhw-heart-dots::after{content:'';animation:nhwDots 1.2s steps(4) infinite}
+@keyframes nhwDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@media (prefers-reduced-motion:reduce){.nhw-heart-svg,.nhw-heart-ring .bar,.nhw-heart-pulse,.nhw-heart-ecg{animation-duration:2.4s}}
