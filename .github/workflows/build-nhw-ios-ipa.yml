@@ -1,0 +1,104 @@
+name: Build NHW iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-nhw-ios-ipa.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Create Capacitor iOS project
+        run: |
+          mkdir -p app/www
+          cd app
+          npm init -y >/dev/null
+          npm install @capacitor/core@^6.0.0 @capacitor/ios@^6.0.0
+          npm install -D @capacitor/cli@^6.0.0
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "eg.nhw.healthwallet",
+            "appName": "NHW Health Wallet",
+            "webDir": "www",
+            "server": {
+              "url": "https://nhw-health-wallet.vercel.app",
+              "cleartext": false,
+              "errorPath": "offline.html"
+            }
+          }
+          JSON
+          cat > www/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>المحفظة الصحية الإلكترونية</title></head>
+          <body style="font-family:sans-serif;text-align:center;padding:40px;background:#06281f;color:#fff">
+          <h2>المحفظة الصحية الإلكترونية</h2>
+          <p>جارٍ التحميل… تأكد من اتصالك بالإنترنت.</p>
+          </body></html>
+          HTML
+          cp www/index.html www/offline.html
+          npx cap add ios
+
+      - name: Patch permissions, name and icon
+        run: |
+          cd app
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string لمسح الوجه والباركود والروشتات" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSCameraUsageDescription لمسح الوجه والباركود والروشتات" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string لرفع صور الشهادة والكارنيه والوجه" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription لرفع صور الشهادة والكارنيه والوجه" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string للمساعد الصوتي" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription للمساعد الصوتي" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string NHW" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName NHW" "$PLIST"
+          curl -fsSL https://nhw-health-wallet.vercel.app/icons/icon-512.png -o /tmp/icon.png
+          sips -z 1024 1024 /tmp/icon.png --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+          npx cap sync ios
+
+      - name: Build unsigned app
+        run: |
+          cd app/ios/App
+          pod install
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          APP=$(find app/ios/App/build -name "App.app" -type d | head -n 1)
+          echo "Built app: $APP"
+          test -n "$APP"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry NHW-unsigned.ipa Payload
+          ls -lh NHW-unsigned.ipa
+          unzip -l NHW-unsigned.ipa | head -n 20
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NHW-unsigned-ipa
+          path: NHW-unsigned.ipa
+
+      - name: Publish release with IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "ios-ipa-${{ github.run_number }}" NHW-unsigned.ipa \
+            --repo "${{ github.repository }}" \
+            --title "NHW iOS IPA (unsigned) build ${{ github.run_number }}" \
+            --notes "Unsigned IPA. Sign and install with your own Apple ID via AltStore/SideStore (free signing renews every 7 days). The app loads the live interface from https://nhw-health-wallet.vercel.app" \
+            --prerelease
